@@ -43,52 +43,162 @@
   <a class="bkw-stat bkw-stat--umber" href="#bkw-vol-religions"><span class="bkw-stat__num">{{ religions.length }}</span><span class="bkw-stat__label">World Religions</span></a>
 </section>
 
-<section class="bkw-path" aria-labelledby="bkw-path-title">
+<section class="bkw-banner-section" aria-labelledby="bkw-path-title">
   <h2 id="bkw-path-title" class="bkw-section-title"><span>Featured Pathways</span></h2>
-  <p class="bkw-section-sub">Four entry points across the library — start with the subject on your heart.</p>
-  <ol class="bkw-path__steps">
-    <li class="bkw-path__item--rubric">
-      <a href="/contents/doctrines/ye-must-be-born-again/">
-        <span class="bkw-path__head">
-          <span class="bkw-path__num">I</span>
-          <span class="bkw-path__pillar">Sound Doctrine</span>
-        </span>
-        <span class="bkw-path__title">Ye Must Be Born Again</span>
-        <span class="bkw-path__desc">Salvation by grace, eternal security, and core theological issues weighed carefully against Scripture.</span>
-      </a>
-    </li>
-    <li class="bkw-path__item--verdigris">
-      <a href="/contents/applications/sermon-on-the-mount/">
-        <span class="bkw-path__head">
-          <span class="bkw-path__num">II</span>
-          <span class="bkw-path__pillar">Christian Applications</span>
-        </span>
-        <span class="bkw-path__title">Sermon On The Mount</span>
-        <span class="bkw-path__desc">Christ’s teachings, parables, faith, and spiritual discernment applied to daily Christian life.</span>
-      </a>
-    </li>
-    <li class="bkw-path__item--lapis">
-      <a href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">
-        <span class="bkw-path__head">
-          <span class="bkw-path__num">III</span>
-          <span class="bkw-path__pillar">The King James Bible</span>
-        </span>
-        <span class="bkw-path__title">Read &amp; Understand KJV English</span>
-        <span class="bkw-path__desc">Textual preservation, history, archaic words, pronouns, and verbs of the 1611 Scriptures.</span>
-      </a>
-    </li>
-    <li class="bkw-path__item--umber">
-      <a href="/contents/religions/buddhism-salvation/">
-        <span class="bkw-path__head">
-          <span class="bkw-path__num">IV</span>
-          <span class="bkw-path__pillar">World Religions</span>
-        </span>
-        <span class="bkw-path__title">Buddhism Salvation</span>
-        <span class="bkw-path__desc">Unravelling Buddhism, Taoism, Confucianism, Guanyin, and folk beliefs from a Christian perspective.</span>
-      </a>
-    </li>
-  </ol>
+  <p class="bkw-section-sub">Four pillars of biblical study — cycling automatically every 5 seconds, or select any topic below.</p>
+
+  <div class="bkw-banner" data-bkw-banner role="region" aria-roledescription="carousel" aria-label="Featured Topics">
+    <div class="bkw-banner__tabs" role="tablist" aria-label="Choose a topic">
+      <button type="button" class="bkw-banner__tab is-active" role="tab" aria-selected="true" data-slide="0"><span class="bkw-banner__tab-num">I</span> Sound Doctrine</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="1"><span class="bkw-banner__tab-num">II</span> Christian Living</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="2"><span class="bkw-banner__tab-num">III</span> KJV Bible</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="3"><span class="bkw-banner__tab-num">IV</span> World Religions</button>
+    </div>
+
+    <div class="bkw-banner__stage">
+      <article class="bkw-banner__slide bkw-banner__slide--rubric is-active" role="tabpanel" data-index="0">
+        <span class="bkw-banner__watermark" aria-hidden="true">I</span>
+        <div class="bkw-banner__body">
+          <div class="bkw-banner__kicker">
+            <span class="bkw-banner__badge"><i data-lucide="scroll-text"></i> Pillar I · Sound Doctrine</span>
+            <span class="bkw-banner__count">{{ doctrines.length }} Studies</span>
+          </div>
+          <h3 class="bkw-banner__title">Ye Must Be Born Again</h3>
+          <p class="bkw-banner__desc">Salvation by grace, eternal security, Calvinism vs. Free Grace, and church controversies — doctrinal issues weighed carefully against Scripture.</p>
+          <div class="bkw-banner__actions">
+            <a class="bkw-btn bkw-btn--gold" href="/contents/doctrines/ye-must-be-born-again/">Read Featured Study <i data-lucide="arrow-right"></i></a>
+            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-doctrines">Browse All {{ doctrines.length }}</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bkw-banner__slide bkw-banner__slide--verdigris" role="tabpanel" data-index="1" hidden>
+        <span class="bkw-banner__watermark" aria-hidden="true">II</span>
+        <div class="bkw-banner__body">
+          <div class="bkw-banner__kicker">
+            <span class="bkw-banner__badge"><i data-lucide="flame"></i> Pillar II · Christian Applications</span>
+            <span class="bkw-banner__count">{{ applications.length }} Studies</span>
+          </div>
+          <h3 class="bkw-banner__title">Sermon On The Mount</h3>
+          <p class="bkw-banner__desc">Christ’s teachings, the parables, spiritual warfare, faith beyond knowledge, and biblical discernment applied to everyday Christian life.</p>
+          <div class="bkw-banner__actions">
+            <a class="bkw-btn bkw-btn--gold" href="/contents/applications/sermon-on-the-mount/">Read Featured Study <i data-lucide="arrow-right"></i></a>
+            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-applications">Browse All {{ applications.length }}</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bkw-banner__slide bkw-banner__slide--lapis" role="tabpanel" data-index="2" hidden>
+        <span class="bkw-banner__watermark" aria-hidden="true">III</span>
+        <div class="bkw-banner__body">
+          <div class="bkw-banner__kicker">
+            <span class="bkw-banner__badge"><i data-lucide="book-open"></i> Pillar III · The King James Bible</span>
+            <span class="bkw-banner__count">{{ kjv.length }} Studies</span>
+          </div>
+          <h3 class="bkw-banner__title">Read &amp; Understand KJV English</h3>
+          <p class="bkw-banner__desc">Textual preservation, history, archaic words, personal pronouns, and verbs — equipping you to read the 1611 Scriptures with clarity and confidence.</p>
+          <div class="bkw-banner__actions">
+            <a class="bkw-btn bkw-btn--gold" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">Read Featured Study <i data-lucide="arrow-right"></i></a>
+            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-kjv">Browse All {{ kjv.length }}</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bkw-banner__slide bkw-banner__slide--umber" role="tabpanel" data-index="3" hidden>
+        <span class="bkw-banner__watermark" aria-hidden="true">IV</span>
+        <div class="bkw-banner__body">
+          <div class="bkw-banner__kicker">
+            <span class="bkw-banner__badge"><i data-lucide="compass"></i> Pillar IV · World Religions</span>
+            <span class="bkw-banner__count">{{ religions.length }} Studies</span>
+          </div>
+          <h3 class="bkw-banner__title">Buddhism Salvation</h3>
+          <p class="bkw-banner__desc">Unravelling Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and Chinese folk traditions through the lens of Biblical Christianity.</p>
+          <div class="bkw-banner__actions">
+            <a class="bkw-btn bkw-btn--gold" href="/contents/religions/buddhism-salvation/">Read Featured Study <i data-lucide="arrow-right"></i></a>
+            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-religions">Browse All {{ religions.length }}</a>
+          </div>
+        </div>
+      </article>
+
+      <button type="button" class="bkw-banner__nav bkw-banner__nav--prev" data-dir="-1" aria-label="Previous topic"><i data-lucide="chevron-left"></i></button>
+      <button type="button" class="bkw-banner__nav bkw-banner__nav--next" data-dir="1" aria-label="Next topic"><i data-lucide="chevron-right"></i></button>
+    </div>
+
+    <div class="bkw-banner__timer" aria-hidden="true"><span data-bkw-banner-bar></span></div>
+  </div>
 </section>
+
+<script>
+  (function () {
+    var banner = document.querySelector("[data-bkw-banner]");
+    if (!banner) return;
+    var slides = Array.prototype.slice.call(banner.querySelectorAll(".bkw-banner__slide"));
+    var tabs = Array.prototype.slice.call(banner.querySelectorAll(".bkw-banner__tab"));
+    var bar = banner.querySelector("[data-bkw-banner-bar]");
+    var INTERVAL = 5000;
+    var current = 0;
+    var timer = null;
+    var paused = false;
+
+    function restartBar() {
+      if (!bar) return;
+      bar.style.animation = "none";
+      bar.offsetHeight;
+      if (!paused) {
+        bar.style.animation = "bkwBannerFill " + INTERVAL + "ms linear forwards";
+      }
+    }
+
+    function go(nextIndex) {
+      current = (nextIndex + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        var active = i === current;
+        s.classList.toggle("is-active", active);
+        s.hidden = !active;
+      });
+      tabs.forEach(function (t, i) {
+        var active = i === current;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      restartBar();
+    }
+
+    function schedule() {
+      clearInterval(timer);
+      if (paused) return;
+      timer = setInterval(function () { go(current + 1); }, INTERVAL);
+      restartBar();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        go(i);
+        schedule();
+      });
+    });
+
+    banner.querySelectorAll(".bkw-banner__nav").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        go(current + Number(btn.getAttribute("data-dir") || 1));
+        schedule();
+      });
+    });
+
+    banner.addEventListener("mouseenter", function () {
+      paused = true;
+      clearInterval(timer);
+      if (bar) bar.style.animationPlayState = "paused";
+    });
+
+    banner.addEventListener("mouseleave", function () {
+      paused = false;
+      schedule();
+    });
+
+    schedule();
+  })();
+</script>
 
 {%- macro libraryCard(id, numeral, icon, name, desc, items, accent) -%}
 <article class="bkw-card bkw-card--{{ accent }}" id="{{ id }}">

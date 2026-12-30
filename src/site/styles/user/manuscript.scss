@@ -226,15 +226,15 @@ body.theme-dark {
   p.bkw-dropcap::first-letter {
     float: left;
     font-family: var(--bkw-font-display);
-    font-size: 3.45rem;
-    line-height: 0.86;
+    font-size: 3.25rem;
+    line-height: 0.85;
     font-weight: 700;
     color: var(--bkw-rubric);
     background: linear-gradient(160deg, var(--bkw-vellum) 0%, var(--bkw-parchment-deep) 100%);
     border: 1.5px solid var(--bkw-gold);
     box-shadow: inset 0 0 0 3px var(--bkw-vellum), var(--bkw-shadow-sm);
-    padding: 0.2em 0.26em 0.16em;
-    margin: 0.08em 0.34em 0.04em 0;
+    padding: 0.16em 0.22em 0.12em;
+    margin: 0.08em 0.24em 0.04em 0;
     border-radius: 6px;
   }
 
@@ -667,20 +667,26 @@ main.content:has(.bkw-hero) {
   border: none !important;
 }
 
+.bkw-hero__word {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
 .bkw-hero__initial {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--bkw-font-display);
-  font-size: 1.12em;
+  font-size: 1.08em;
   color: var(--bkw-rubric);
   background: linear-gradient(155deg, var(--bkw-vellum) 0%, var(--bkw-parchment-deep) 100%);
   border: 1.5px solid var(--bkw-gold);
   box-shadow: inset 0 0 0 3px var(--bkw-vellum), var(--bkw-shadow-sm);
   border-radius: 10px;
-  padding: 0.02em 0.18em;
-  margin-right: 0.06em;
-  vertical-align: -0.04em;
+  padding: 0.02em 0.16em;
+  margin-right: 0.04em;
+  vertical-align: -0.02em;
 }
 
 .bkw-hero__line2 {
@@ -820,20 +826,34 @@ main.content:has(.bkw-hero) {
 }
 
 .bkw-stat {
+  display: block;
+  text-decoration: none !important;
   background: var(--bkw-vellum);
   border: 1px solid var(--bkw-border);
+  border-top: 3px solid var(--bkw-stat-accent, var(--bkw-gold));
   border-radius: 12px;
   padding: 1rem 0.75rem;
   text-align: center;
   box-shadow: var(--bkw-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bkw-shadow-md);
+  }
 }
+
+.bkw-stat--rubric { --bkw-stat-accent: var(--bkw-rubric); }
+.bkw-stat--verdigris { --bkw-stat-accent: var(--bkw-verdigris); }
+.bkw-stat--lapis { --bkw-stat-accent: var(--bkw-lapis); }
+.bkw-stat--umber { --bkw-stat-accent: var(--bkw-umber); }
 
 .bkw-stat__num {
   display: block;
   font-family: var(--bkw-font-display);
   font-size: 1.55rem;
   font-weight: 700;
-  color: var(--bkw-rubric);
+  color: var(--bkw-stat-accent, var(--bkw-rubric));
   line-height: 1.15;
 
   small {
@@ -895,7 +915,7 @@ main.content:has(.bkw-hero) {
   margin: 0 0 1.45rem !important;
 }
 
-/* Pilgrim's Path (3-step reading guide) */
+/* Featured Pathways (4-pillar reading guide) */
 .bkw-path {
   margin-bottom: 2.8rem;
 }
@@ -905,21 +925,27 @@ main.content:has(.bkw-hero) {
   padding: 0 !important;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 
   li {
     margin: 0;
   }
 
+  .bkw-path__item--rubric { --bkw-path-accent: var(--bkw-rubric); }
+  .bkw-path__item--verdigris { --bkw-path-accent: var(--bkw-verdigris); }
+  .bkw-path__item--lapis { --bkw-path-accent: var(--bkw-lapis); }
+  .bkw-path__item--umber { --bkw-path-accent: var(--bkw-umber); }
+
   a {
     display: flex;
     flex-direction: column;
     height: 100%;
     box-sizing: border-box;
-    padding: 1.25rem 1.15rem;
+    padding: 1.25rem 1.25rem;
     background: var(--bkw-vellum);
     border: 1px solid var(--bkw-border);
+    border-left: 3px solid var(--bkw-path-accent, var(--bkw-gold));
     border-radius: 12px;
     text-decoration: none !important;
     box-shadow: var(--bkw-shadow-sm);
@@ -928,25 +954,41 @@ main.content:has(.bkw-hero) {
     &:hover {
       transform: translateY(-3px);
       border-color: var(--bkw-gold);
+      border-left-color: var(--bkw-path-accent, var(--bkw-gold));
       box-shadow: var(--bkw-shadow-md);
     }
   }
+}
+
+.bkw-path__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
 }
 
 .bkw-path__num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--bkw-gold);
+  border: 1.5px solid var(--bkw-path-accent, var(--bkw-gold));
   background: var(--bkw-parchment);
   font-family: var(--bkw-font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--bkw-rubric);
-  margin-bottom: 0.75rem;
+  color: var(--bkw-path-accent, var(--bkw-rubric));
+}
+
+.bkw-path__pillar {
+  font-family: var(--bkw-font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bkw-path-accent, var(--bkw-gold));
 }
 
 .bkw-path__title {

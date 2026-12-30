@@ -1,7 +1,7 @@
-{#- Home landing: illuminated hero, verse of the day, pilgrim's path, library and latest studies. -#}
-{%- set kjv = collections.note | bkwFolder("KJV Bible") -%}
+{#- Home landing: illuminated hero, verse of the day, four-pillar pathways, library and latest studies. -#}
 {%- set doctrines = collections.note | bkwFolder("Doctrines") -%}
 {%- set applications = collections.note | bkwFolder("Applications") -%}
+{%- set kjv = collections.note | bkwFolder("KJV Bible") -%}
 {%- set religions = collections.note | bkwFolder("Religions") -%}
 {%- set latest = collections.note | bkwLatest(6) -%}
 {%- set total = collections.note | bkwCount -%}
@@ -14,15 +14,15 @@
   <div class="bkw-hero__rays" aria-hidden="true"></div>
   <div class="bkw-hero__frame">
     {{ corner("bkw-corner--tl") }}{{ corner("bkw-corner--tr") }}{{ corner("bkw-corner--bl") }}{{ corner("bkw-corner--br") }}
-    <p class="bkw-eyebrow">✠ Authorized King James Version · Anno Domini 1611 ✠</p>
+    <p class="bkw-eyebrow">✠ Sound Doctrine · Christian Living · KJV Scripture · World Religions ✠</p>
     <h1 id="bkw-hero-title" class="bkw-hero__title">
-      <span class="bkw-hero__initial">B</span><span>ible</span>
+      <span class="bkw-hero__word"><span class="bkw-hero__initial">B</span>ible</span>
       <span class="bkw-hero__line2">Knowledge <em>Web</em></span>
     </h1>
-    <p class="bkw-hero__lede">A comprehensive and literal understanding of the King James Holy Scriptures — equipping every believer and seeker with knowledge, understanding and wisdom for a closer walk with God.</p>
+    <p class="bkw-hero__lede">Exploring biblical doctrine, practical Christian applications, the King James Holy Scriptures, and world religions — equipping believers and seekers with discernment, clarity, and sound truth across {{ total }} in-depth studies.</p>
     <div class="bkw-hero__cta">
-      <a class="bkw-btn bkw-btn--gold" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/"><i data-lucide="book-open"></i> Begin Reading</a>
-      <a class="bkw-btn bkw-btn--ghost" href="#bkw-library"><i data-lucide="library"></i> Explore the Library</a>
+      <a class="bkw-btn bkw-btn--gold" href="#bkw-library"><i data-lucide="library"></i> Explore the Library</a>
+      <a class="bkw-btn bkw-btn--ghost" href="#bkw-path-title"><i data-lucide="compass"></i> Featured Pathways</a>
       {%- if settings.dgEnableSearch === true %}
       <button type="button" class="bkw-btn bkw-btn--ghost bkw-btn--icon" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search the studies"><i data-lucide="search"></i></button>
       {%- endif %}
@@ -36,43 +36,62 @@
   </div>
 </section>
 
-<section class="bkw-stats" aria-label="At a glance">
-  <div class="bkw-stat"><span class="bkw-stat__num">{{ total }}</span><span class="bkw-stat__label">In-depth Studies</span></div>
-  <div class="bkw-stat"><span class="bkw-stat__num">IV</span><span class="bkw-stat__label">Libraries</span></div>
-  <div class="bkw-stat"><span class="bkw-stat__num">1611</span><span class="bkw-stat__label">Authorized Version</span></div>
-  <div class="bkw-stat"><span class="bkw-stat__num">400<small>+</small></span><span class="bkw-stat__label">Years Preserved</span></div>
+<section class="bkw-stats" aria-label="Library overview">
+  <a class="bkw-stat bkw-stat--rubric" href="#bkw-vol-doctrines"><span class="bkw-stat__num">{{ doctrines.length }}</span><span class="bkw-stat__label">Doctrinal Studies</span></a>
+  <a class="bkw-stat bkw-stat--verdigris" href="#bkw-vol-applications"><span class="bkw-stat__num">{{ applications.length }}</span><span class="bkw-stat__label">Christian Living</span></a>
+  <a class="bkw-stat bkw-stat--lapis" href="#bkw-vol-kjv"><span class="bkw-stat__num">{{ kjv.length }}</span><span class="bkw-stat__label">KJV Bible Studies</span></a>
+  <a class="bkw-stat bkw-stat--umber" href="#bkw-vol-religions"><span class="bkw-stat__num">{{ religions.length }}</span><span class="bkw-stat__label">World Religions</span></a>
 </section>
 
 <section class="bkw-path" aria-labelledby="bkw-path-title">
-  <h2 id="bkw-path-title" class="bkw-section-title"><span>The Pilgrim’s Path</span></h2>
-  <p class="bkw-section-sub">New to the King James Bible? Walk these three steps in order.</p>
+  <h2 id="bkw-path-title" class="bkw-section-title"><span>Featured Pathways</span></h2>
+  <p class="bkw-section-sub">Four entry points across the library — start with the subject on your heart.</p>
   <ol class="bkw-path__steps">
-    <li>
-      <a href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">
-        <span class="bkw-path__num">I</span>
-        <span class="bkw-path__title">Read &amp; Understand KJV English</span>
-        <span class="bkw-path__desc">Unlock the beauty and precision of Elizabethan English.</span>
-      </a>
-    </li>
-    <li>
-      <a href="/contents/kjv-bible/understand-kjv-bible-personal-pronouns/">
-        <span class="bkw-path__num">II</span>
-        <span class="bkw-path__title">Thee, Thou, Ye &amp; You</span>
-        <span class="bkw-path__desc">Master the personal pronouns that sharpen every verse.</span>
-      </a>
-    </li>
-    <li>
+    <li class="bkw-path__item--rubric">
       <a href="/contents/doctrines/ye-must-be-born-again/">
-        <span class="bkw-path__num">III</span>
+        <span class="bkw-path__head">
+          <span class="bkw-path__num">I</span>
+          <span class="bkw-path__pillar">Sound Doctrine</span>
+        </span>
         <span class="bkw-path__title">Ye Must Be Born Again</span>
-        <span class="bkw-path__desc">The foundation of the Gospel and new life in Christ.</span>
+        <span class="bkw-path__desc">Salvation by grace, eternal security, and core theological issues weighed carefully against Scripture.</span>
+      </a>
+    </li>
+    <li class="bkw-path__item--verdigris">
+      <a href="/contents/applications/sermon-on-the-mount/">
+        <span class="bkw-path__head">
+          <span class="bkw-path__num">II</span>
+          <span class="bkw-path__pillar">Christian Applications</span>
+        </span>
+        <span class="bkw-path__title">Sermon On The Mount</span>
+        <span class="bkw-path__desc">Christ’s teachings, parables, faith, and spiritual discernment applied to daily Christian life.</span>
+      </a>
+    </li>
+    <li class="bkw-path__item--lapis">
+      <a href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">
+        <span class="bkw-path__head">
+          <span class="bkw-path__num">III</span>
+          <span class="bkw-path__pillar">The King James Bible</span>
+        </span>
+        <span class="bkw-path__title">Read &amp; Understand KJV English</span>
+        <span class="bkw-path__desc">Textual preservation, history, archaic words, pronouns, and verbs of the 1611 Scriptures.</span>
+      </a>
+    </li>
+    <li class="bkw-path__item--umber">
+      <a href="/contents/religions/buddhism-salvation/">
+        <span class="bkw-path__head">
+          <span class="bkw-path__num">IV</span>
+          <span class="bkw-path__pillar">World Religions</span>
+        </span>
+        <span class="bkw-path__title">Buddhism Salvation</span>
+        <span class="bkw-path__desc">Unravelling Buddhism, Taoism, Confucianism, Guanyin, and folk beliefs from a Christian perspective.</span>
       </a>
     </li>
   </ol>
 </section>
 
-{%- macro libraryCard(numeral, icon, name, desc, items, accent) -%}
-<article class="bkw-card bkw-card--{{ accent }}">
+{%- macro libraryCard(id, numeral, icon, name, desc, items, accent) -%}
+<article class="bkw-card bkw-card--{{ accent }}" id="{{ id }}">
   <header class="bkw-card__head">
     <span class="bkw-card__numeral">{{ numeral }}</span>
     <span class="bkw-card__icon"><i data-lucide="{{ icon }}"></i></span>
@@ -99,19 +118,19 @@
 {%- endmacro -%}
 
 <section class="bkw-library" id="bkw-library" aria-labelledby="bkw-library-title">
-  <h2 id="bkw-library-title" class="bkw-section-title"><span>The Library</span></h2>
-  <p class="bkw-section-sub">Four volumes of study, rightly dividing the word of truth.</p>
+  <h2 id="bkw-library-title" class="bkw-section-title"><span>The Four-Volume Library</span></h2>
+  <p class="bkw-section-sub">Rightly dividing the word of truth across doctrine, Christian living, Scripture, and comparative religion.</p>
   <div class="bkw-library__grid">
-    {{ libraryCard("I", "book-open", "The King James Bible", "Its history, providential preservation, archaic words, pronouns and verbs — how to read the Authorized Version with confidence.", kjv, "lapis") }}
-    {{ libraryCard("II", "scroll-text", "Sound Doctrine", "Grace, salvation, eternal security, Calvinism and the church — doctrines weighed carefully against Scripture.", doctrines, "rubric") }}
-    {{ libraryCard("III", "flame", "Applications", "The parables, the Sermon on the Mount, faith and spiritual growth — the Word applied to daily life.", applications, "verdigris") }}
-    {{ libraryCard("IV", "compass", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin and Chinese folk beliefs — unravelled from a Christian perspective.", religions, "umber") }}
+    {{ libraryCard("bkw-vol-doctrines", "I", "scroll-text", "Sound Doctrine", "Grace, salvation, eternal security, Calvinism, and church controversies — doctrinal questions weighed carefully against Scripture.", doctrines, "rubric") }}
+    {{ libraryCard("bkw-vol-applications", "II", "flame", "Christian Applications", "The parables, the Sermon on the Mount, spiritual warfare, faith, and discernment — biblical truth applied to everyday life.", applications, "verdigris") }}
+    {{ libraryCard("bkw-vol-kjv", "III", "book-open", "The King James Bible", "Its history, textual preservation, archaic words, pronouns, and verbs — reading the Authorized Version with clarity and confidence.", kjv, "lapis") }}
+    {{ libraryCard("bkw-vol-religions", "IV", "compass", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and folk traditions — examined and contrasted from a Christian perspective.", religions, "umber") }}
   </div>
 </section>
 
 <section class="bkw-latest" aria-labelledby="bkw-latest-title">
   <h2 id="bkw-latest-title" class="bkw-section-title"><span>Newly Inscribed</span></h2>
-  <p class="bkw-section-sub">The most recent studies added to the library.</p>
+  <p class="bkw-section-sub">The most recent studies added across all four volumes.</p>
   <ol class="bkw-latest__list">
     {%- for item in latest %}
     <li class="bkw-latest__item">

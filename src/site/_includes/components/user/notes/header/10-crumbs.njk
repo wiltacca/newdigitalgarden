@@ -12,7 +12,7 @@
 <div class="bkw-meta">
   <span class="bkw-meta__item"><i data-lucide="clock"></i> {{ content | bkwReadingTime }} min read</span>
   <span class="bkw-meta__dot" aria-hidden="true">·</span>
-  <span class="bkw-meta__item"><i data-lucide="book-open"></i> KJV 1611</span>
+  <span class="bkw-meta__item"><i data-lucide="book-open"></i> {% if bkwLib %}{{ bkwLib.label }}{% else %}Biblical Study{% endif %}</span>
 </div>
 <div class="bkw-title-ornament" aria-hidden="true">
   <span></span>

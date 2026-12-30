@@ -215,9 +215,9 @@ body.theme-dark {
   }
 
   img {
-    border-radius: 10px;
-    border: 1px solid var(--bkw-border);
-    box-shadow: var(--bkw-shadow-md);
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
     max-width: 100%;
     height: auto;
   }

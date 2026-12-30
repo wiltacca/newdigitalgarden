@@ -1,0 +1,165 @@
+{#- Home landing: illuminated hero, verse of the day, pilgrim's path, library and latest studies. -#}
+{%- set kjv = collections.note | bkwFolder("KJV Bible") -%}
+{%- set doctrines = collections.note | bkwFolder("Doctrines") -%}
+{%- set applications = collections.note | bkwFolder("Applications") -%}
+{%- set religions = collections.note | bkwFolder("Religions") -%}
+{%- set latest = collections.note | bkwLatest(6) -%}
+{%- set total = collections.note | bkwCount -%}
+
+{%- macro corner(cls) -%}
+<svg class="bkw-corner {{ cls }}" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><path d="M22 22c6-8 14-8 18-2-6-1-10 2-12 8-2-4-4-5-6-6z" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+{%- endmacro -%}
+
+<section class="bkw-hero" aria-labelledby="bkw-hero-title">
+  <div class="bkw-hero__rays" aria-hidden="true"></div>
+  <div class="bkw-hero__frame">
+    {{ corner("bkw-corner--tl") }}{{ corner("bkw-corner--tr") }}{{ corner("bkw-corner--bl") }}{{ corner("bkw-corner--br") }}
+    <p class="bkw-eyebrow">✠ Authorized King James Version · Anno Domini 1611 ✠</p>
+    <h1 id="bkw-hero-title" class="bkw-hero__title">
+      <span class="bkw-hero__initial">B</span><span>ible</span>
+      <span class="bkw-hero__line2">Knowledge <em>Web</em></span>
+    </h1>
+    <p class="bkw-hero__lede">A comprehensive and literal understanding of the King James Holy Scriptures — equipping every believer and seeker with knowledge, understanding and wisdom for a closer walk with God.</p>
+    <div class="bkw-hero__cta">
+      <a class="bkw-btn bkw-btn--gold" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/"><i data-lucide="book-open"></i> Begin Reading</a>
+      <a class="bkw-btn bkw-btn--ghost" href="#bkw-library"><i data-lucide="library"></i> Explore the Library</a>
+      {%- if settings.dgEnableSearch === true %}
+      <button type="button" class="bkw-btn bkw-btn--ghost bkw-btn--icon" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search the studies"><i data-lucide="search"></i></button>
+      {%- endif %}
+    </div>
+
+    <figure class="bkw-verse" data-bkw-verse>
+      <figcaption class="bkw-verse__label"><i data-lucide="sparkles"></i> Verse of the Day</figcaption>
+      <blockquote class="bkw-verse__text">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
+      <p class="bkw-verse__ref">Psalm 119:105</p>
+    </figure>
+  </div>
+</section>
+
+<section class="bkw-stats" aria-label="At a glance">
+  <div class="bkw-stat"><span class="bkw-stat__num">{{ total }}</span><span class="bkw-stat__label">In-depth Studies</span></div>
+  <div class="bkw-stat"><span class="bkw-stat__num">IV</span><span class="bkw-stat__label">Libraries</span></div>
+  <div class="bkw-stat"><span class="bkw-stat__num">1611</span><span class="bkw-stat__label">Authorized Version</span></div>
+  <div class="bkw-stat"><span class="bkw-stat__num">400<small>+</small></span><span class="bkw-stat__label">Years Preserved</span></div>
+</section>
+
+<section class="bkw-path" aria-labelledby="bkw-path-title">
+  <h2 id="bkw-path-title" class="bkw-section-title"><span>The Pilgrim’s Path</span></h2>
+  <p class="bkw-section-sub">New to the King James Bible? Walk these three steps in order.</p>
+  <ol class="bkw-path__steps">
+    <li>
+      <a href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">
+        <span class="bkw-path__num">I</span>
+        <span class="bkw-path__title">Read &amp; Understand KJV English</span>
+        <span class="bkw-path__desc">Unlock the beauty and precision of Elizabethan English.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/contents/kjv-bible/understand-kjv-bible-personal-pronouns/">
+        <span class="bkw-path__num">II</span>
+        <span class="bkw-path__title">Thee, Thou, Ye &amp; You</span>
+        <span class="bkw-path__desc">Master the personal pronouns that sharpen every verse.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/contents/doctrines/ye-must-be-born-again/">
+        <span class="bkw-path__num">III</span>
+        <span class="bkw-path__title">Ye Must Be Born Again</span>
+        <span class="bkw-path__desc">The foundation of the Gospel and new life in Christ.</span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+{%- macro libraryCard(numeral, icon, name, desc, items, accent) -%}
+<article class="bkw-card bkw-card--{{ accent }}">
+  <header class="bkw-card__head">
+    <span class="bkw-card__numeral">{{ numeral }}</span>
+    <span class="bkw-card__icon"><i data-lucide="{{ icon }}"></i></span>
+  </header>
+  <h3 class="bkw-card__title">{{ name }}</h3>
+  <p class="bkw-card__desc">{{ desc }}</p>
+  <ul class="bkw-card__list">
+    {%- for item in items %}{% if loop.index <= 4 %}
+    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- if items.length > 4 %}
+  <details class="bkw-card__more">
+    <summary><span class="bkw-card__more-open">Show all {{ items.length }} studies</span><span class="bkw-card__more-close">Show fewer</span> <i data-lucide="chevron-down"></i></summary>
+    <ul class="bkw-card__list">
+      {%- for item in items %}{% if loop.index > 4 %}
+      <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+  <footer class="bkw-card__foot">{{ items.length }} studies</footer>
+</article>
+{%- endmacro -%}
+
+<section class="bkw-library" id="bkw-library" aria-labelledby="bkw-library-title">
+  <h2 id="bkw-library-title" class="bkw-section-title"><span>The Library</span></h2>
+  <p class="bkw-section-sub">Four volumes of study, rightly dividing the word of truth.</p>
+  <div class="bkw-library__grid">
+    {{ libraryCard("I", "book-open", "The King James Bible", "Its history, providential preservation, archaic words, pronouns and verbs — how to read the Authorized Version with confidence.", kjv, "lapis") }}
+    {{ libraryCard("II", "scroll-text", "Sound Doctrine", "Grace, salvation, eternal security, Calvinism and the church — doctrines weighed carefully against Scripture.", doctrines, "rubric") }}
+    {{ libraryCard("III", "flame", "Applications", "The parables, the Sermon on the Mount, faith and spiritual growth — the Word applied to daily life.", applications, "verdigris") }}
+    {{ libraryCard("IV", "compass", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin and Chinese folk beliefs — unravelled from a Christian perspective.", religions, "umber") }}
+  </div>
+</section>
+
+<section class="bkw-latest" aria-labelledby="bkw-latest-title">
+  <h2 id="bkw-latest-title" class="bkw-section-title"><span>Newly Inscribed</span></h2>
+  <p class="bkw-section-sub">The most recent studies added to the library.</p>
+  <ol class="bkw-latest__list">
+    {%- for item in latest %}
+    <li class="bkw-latest__item">
+      <a href="{{ item.url }}">
+        <span class="bkw-latest__date">{{ item.created | bkwDate }}</span>
+        <span class="bkw-latest__title">{{ item.title }}</span>
+        <span class="bkw-latest__folder">{{ item.folder }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<div class="bkw-section-title bkw-section-title--intro"><span>About the Ministry</span></div>
+
+<script>
+  (function () {
+    var verses = [
+      ["Thy word is a lamp unto my feet, and a light unto my path.", "Psalm 119:105"],
+      ["For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "John 3:16"],
+      ["The words of the LORD are pure words: as silver tried in a furnace of earth, purified seven times.", "Psalm 12:6"],
+      ["Heaven and earth shall pass away, but my words shall not pass away.", "Matthew 24:35"],
+      ["For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.", "Ephesians 2:8"],
+      ["So then faith cometh by hearing, and hearing by the word of God.", "Romans 10:17"],
+      ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "Proverbs 3:5"],
+      ["The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", "Isaiah 40:8"],
+      ["Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.", "John 14:6"],
+      ["Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.", "2 Timothy 2:15"],
+      ["Thy word have I hid in mine heart, that I might not sin against thee.", "Psalm 119:11"],
+      ["But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.", "Romans 5:8"],
+      ["In the beginning was the Word, and the Word was with God, and the Word was God.", "John 1:1"],
+      ["I can do all things through Christ which strengtheneth me.", "Philippians 4:13"],
+      ["And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", "Romans 8:28"],
+      ["The LORD is my shepherd; I shall not want.", "Psalm 23:1"],
+      ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "Matthew 11:28"],
+      ["And ye shall know the truth, and the truth shall make you free.", "John 8:32"],
+      ["If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.", "1 John 1:9"],
+      ["For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.", "Romans 6:23"],
+      ["And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand.", "John 10:28"],
+      ["Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", "Joshua 1:9"]
+    ];
+    var now = new Date();
+    var day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    var v = verses[day % verses.length];
+    var fig = document.querySelector("[data-bkw-verse]");
+    if (fig) {
+      fig.querySelector(".bkw-verse__text").textContent = "“" + v[0] + "”";
+      fig.querySelector(".bkw-verse__ref").textContent = v[1];
+    }
+  })();
+</script>

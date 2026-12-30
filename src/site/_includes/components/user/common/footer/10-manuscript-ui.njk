@@ -1,0 +1,82 @@
+{#- Theme toggle, back-to-top and the small enhancements of the manuscript theme. -#}
+<button type="button" class="bkw-theme-toggle" aria-label="Toggle day / candlelight reading mode" title="Day / Candlelight">
+  <span class="bkw-theme-toggle__sun"><i data-lucide="sun"></i></span>
+  <span class="bkw-theme-toggle__moon"><i data-lucide="moon"></i></span>
+</button>
+<button type="button" class="bkw-top" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var body = document.body;
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      body.classList.remove("theme-light", "theme-dark");
+      body.classList.add("theme-" + theme);
+    }
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+    document.querySelector(".bkw-theme-toggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.classList.add("bkw-theme-anim");
+      applyTheme(next);
+      try { localStorage.setItem("bkw-theme", next); } catch (e) {}
+      setTimeout(function () { root.classList.remove("bkw-theme-anim"); }, 600);
+    });
+
+    /* Reading progress + back to top */
+    var bar = document.querySelector(".bkw-progress span");
+    var topBtn = document.querySelector(".bkw-top");
+    var ticking = false;
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var ratio = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+      if (bar) bar.style.transform = "scaleX(" + ratio + ")";
+      if (topBtn) topBtn.classList.toggle("is-visible", h.scrollTop > 900);
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+    topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    var main = document.querySelector("main.content");
+    if (!main) return;
+
+    /* Illuminated drop cap on the first real paragraph of a study */
+    if (!main.querySelector(".bkw-hero")) {
+      var paras = main.querySelectorAll(":scope > p");
+      for (var i = 0; i < paras.length; i++) {
+        var p = paras[i];
+        var text = (p.textContent || "").trim();
+        if (!p.querySelector("img, iframe, script") && text.length > 120 && /^[A-Za-z]/.test(text)) {
+          p.classList.add("bkw-dropcap");
+          break;
+        }
+      }
+    }
+
+    /* Gentle reveal of sections as they scroll into view */
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var targets = main.querySelectorAll(":scope > h1, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote, .bkw-card, .bkw-latest__item, .bkw-stat");
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("bkw-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("bkw-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    targets.forEach(function (el) {
+      el.classList.add("bkw-reveal");
+      io.observe(el);
+    });
+  })();
+</script>

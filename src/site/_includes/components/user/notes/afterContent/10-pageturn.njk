@@ -1,25 +1,25 @@
-{#- Previous / next study within the same library (illuminated page-turn). -#}
+{#- Editorial previous / next study folio navigation. -#}
 {%- set bkwSib = collections.note | bkwSiblings(page.url) -%}
 {%- if bkwSib %}
 <nav class="bkw-pageturn" aria-label="More from {{ bkwSib.label }}">
   <div class="bkw-pageturn__head">
-    <span class="bkw-pageturn__num">{{ bkwSib.numeral }}</span>
+    <span class="bkw-pageturn__num">VOL. {{ bkwSib.numeral }}</span>
     <span>{{ bkwSib.label }}</span>
-    <span class="bkw-pageturn__count">Study {{ bkwSib.position }} of {{ bkwSib.total }}</span>
+    <span class="bkw-pageturn__count">{{ bkwSib.position }} / {{ bkwSib.total }}</span>
   </div>
   <div class="bkw-pageturn__grid">
     {%- if bkwSib.prev %}
     <a class="bkw-pageturn__link bkw-pageturn__link--prev" href="{{ bkwSib.prev.url }}">
-      <span class="bkw-pageturn__dir"><i data-lucide="arrow-left"></i> Previous</span>
+      <span class="bkw-pageturn__dir">← PREVIOUS FOLIO</span>
       <span class="bkw-pageturn__title">{{ bkwSib.prev.title }}</span>
     </a>
-    {%- else %}<span></span>{%- endif %}
+    {%- else %}<div class="bkw-pageturn__empty"></div>{%- endif %}
     {%- if bkwSib.next %}
     <a class="bkw-pageturn__link bkw-pageturn__link--next" href="{{ bkwSib.next.url }}">
-      <span class="bkw-pageturn__dir">Next <i data-lucide="arrow-right"></i></span>
+      <span class="bkw-pageturn__dir">NEXT FOLIO →</span>
       <span class="bkw-pageturn__title">{{ bkwSib.next.title }}</span>
     </a>
-    {%- endif %}
+    {%- else %}<div class="bkw-pageturn__empty"></div>{%- endif %}
   </div>
 </nav>
 {%- endif %}

@@ -1,4 +1,4 @@
-{#- Home landing: illuminated hero, verse of the day, four-pillar pathways, library and latest studies. -#}
+{#- Asymmetric Editorial Landing: Masthead, 5-Second Spotlight Banner, Bento Library, Interactive Ledger. -#}
 {%- set doctrines = collections.note | bkwFolder("Doctrines") -%}
 {%- set applications = collections.note | bkwFolder("Applications") -%}
 {%- set kjv = collections.note | bkwFolder("KJV Bible") -%}
@@ -6,130 +6,258 @@
 {%- set latest = collections.note | bkwLatest(6) -%}
 {%- set total = collections.note | bkwCount -%}
 
-{%- macro corner(cls) -%}
-<svg class="bkw-corner {{ cls }}" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/><path d="M22 22c6-8 14-8 18-2-6-1-10 2-12 8-2-4-4-5-6-6z" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-{%- endmacro -%}
+<section class="bkw-masthead" aria-labelledby="bkw-hero-title">
+  <div class="bkw-masthead__bar">
+    <span>ARCHIVE № 01—{{ total }}</span>
+    <span class="bkw-masthead__sep" aria-hidden="true">/</span>
+    <span>DOCTRINE · CHRISTIAN LIVING · SCRIPTURE · WORLD RELIGIONS</span>
+    <span class="bkw-masthead__edition">EDITION {{ meta.buildDate.getFullYear() }}</span>
+  </div>
 
-<section class="bkw-hero" aria-labelledby="bkw-hero-title">
-  <div class="bkw-hero__rays" aria-hidden="true"></div>
-  <div class="bkw-hero__frame">
-    {{ corner("bkw-corner--tl") }}{{ corner("bkw-corner--tr") }}{{ corner("bkw-corner--bl") }}{{ corner("bkw-corner--br") }}
-    <p class="bkw-eyebrow">✠ Sound Doctrine · Christian Living · KJV Scripture · World Religions ✠</p>
-    <h1 id="bkw-hero-title" class="bkw-hero__title">
-      <span class="bkw-hero__word"><span class="bkw-hero__initial">B</span>ible</span>
-      <span class="bkw-hero__line2">Knowledge <em>Web</em></span>
-    </h1>
-    <p class="bkw-hero__lede">Exploring biblical doctrine, practical Christian applications, the King James Holy Scriptures, and world religions — equipping believers and seekers with discernment, clarity, and sound truth across {{ total }} in-depth studies.</p>
-    <div class="bkw-hero__cta">
-      <a class="bkw-btn bkw-btn--gold" href="#bkw-library"><i data-lucide="library"></i> Explore the Library</a>
-      <a class="bkw-btn bkw-btn--ghost" href="#bkw-path-title"><i data-lucide="compass"></i> Featured Pathways</a>
-      {%- if settings.dgEnableSearch === true %}
-      <button type="button" class="bkw-btn bkw-btn--ghost bkw-btn--icon" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search the studies"><i data-lucide="search"></i></button>
-      {%- endif %}
+  <div class="bkw-masthead__grid">
+    <div class="bkw-masthead__main">
+      <h1 id="bkw-hero-title" class="bkw-masthead__title">
+        <span class="bkw-masthead__line">Bible</span>
+        <span class="bkw-masthead__line bkw-masthead__line--indent"><em>Knowledge</em> Web</span>
+      </h1>
+      <p class="bkw-masthead__lede">An independent theological archive exploring biblical doctrine, practical Christian living, the King James Scriptures, and world religions — equipping believers and seekers with clarity and discernment.</p>
+      <div class="bkw-masthead__cta">
+        <a class="bkw-btn bkw-btn--solid bkw-mag" href="#bkw-library"><span>Explore {{ total }} Studies</span> <i data-lucide="arrow-down-right"></i></a>
+        <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-spotlight"><span>Featured Topics</span></a>
+        {%- if settings.dgEnableSearch === true %}
+        <button type="button" class="bkw-btn bkw-btn--outline bkw-btn--icon bkw-mag" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search the archive"><i data-lucide="search"></i></button>
+        {%- endif %}
+      </div>
     </div>
 
-    <figure class="bkw-verse" data-bkw-verse>
-      <figcaption class="bkw-verse__label"><i data-lucide="sparkles"></i> Verse of the Day</figcaption>
-      <blockquote class="bkw-verse__text">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
-      <p class="bkw-verse__ref">Psalm 119:105</p>
-    </figure>
+    <aside class="bkw-masthead__aside">
+      <div class="bkw-index-stack" aria-label="Four Pillars Overview">
+        <a class="bkw-index-row" href="#bkw-vol-doctrines">
+          <span class="bkw-index-row__num">01</span>
+          <span class="bkw-index-row__name">Sound Doctrine</span>
+          <span class="bkw-index-row__count">{{ doctrines.length }}</span>
+        </a>
+        <a class="bkw-index-row" href="#bkw-vol-applications">
+          <span class="bkw-index-row__num">02</span>
+          <span class="bkw-index-row__name">Christian Applications</span>
+          <span class="bkw-index-row__count">{{ applications.length }}</span>
+        </a>
+        <a class="bkw-index-row" href="#bkw-vol-kjv">
+          <span class="bkw-index-row__num">03</span>
+          <span class="bkw-index-row__name">The King James Bible</span>
+          <span class="bkw-index-row__count">{{ kjv.length }}</span>
+        </a>
+        <a class="bkw-index-row" href="#bkw-vol-religions">
+          <span class="bkw-index-row__num">04</span>
+          <span class="bkw-index-row__name">World Religions</span>
+          <span class="bkw-index-row__count">{{ religions.length }}</span>
+        </a>
+      </div>
+
+      <figure class="bkw-verse" data-bkw-verse>
+        <figcaption class="bkw-verse__label">DAILY SCRIPTURE</figcaption>
+        <blockquote class="bkw-verse__text">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
+        <p class="bkw-verse__ref">PSALM 119:105</p>
+      </figure>
+    </aside>
   </div>
 </section>
 
-<section class="bkw-stats" aria-label="Library overview">
-  <a class="bkw-stat bkw-stat--rubric" href="#bkw-vol-doctrines"><span class="bkw-stat__num">{{ doctrines.length }}</span><span class="bkw-stat__label">Doctrinal Studies</span></a>
-  <a class="bkw-stat bkw-stat--verdigris" href="#bkw-vol-applications"><span class="bkw-stat__num">{{ applications.length }}</span><span class="bkw-stat__label">Christian Living</span></a>
-  <a class="bkw-stat bkw-stat--lapis" href="#bkw-vol-kjv"><span class="bkw-stat__num">{{ kjv.length }}</span><span class="bkw-stat__label">KJV Bible Studies</span></a>
-  <a class="bkw-stat bkw-stat--umber" href="#bkw-vol-religions"><span class="bkw-stat__num">{{ religions.length }}</span><span class="bkw-stat__label">World Religions</span></a>
-</section>
-
-<section class="bkw-banner-section" aria-labelledby="bkw-path-title">
-  <h2 id="bkw-path-title" class="bkw-section-title"><span>Featured Pathways</span></h2>
-  <p class="bkw-section-sub">Four pillars of biblical study — cycling automatically every 5 seconds, or select any topic below.</p>
+<section class="bkw-spotlight-section" id="bkw-spotlight" aria-labelledby="bkw-path-title">
+  <div class="bkw-section-head">
+    <span class="bkw-section-head__num">01</span>
+    <h2 id="bkw-path-title" class="bkw-section-head__title">Featured Pathways</h2>
+    <span class="bkw-section-head__meta">AUTO-ROTATES EVERY 5S</span>
+  </div>
 
   <div class="bkw-banner" data-bkw-banner role="region" aria-roledescription="carousel" aria-label="Featured Topics">
     <div class="bkw-banner__tabs" role="tablist" aria-label="Choose a topic">
-      <button type="button" class="bkw-banner__tab is-active" role="tab" aria-selected="true" data-slide="0"><span class="bkw-banner__tab-num">I</span> Sound Doctrine</button>
-      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="1"><span class="bkw-banner__tab-num">II</span> Christian Living</button>
-      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="2"><span class="bkw-banner__tab-num">III</span> KJV Bible</button>
-      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="3"><span class="bkw-banner__tab-num">IV</span> World Religions</button>
+      <button type="button" class="bkw-banner__tab is-active" role="tab" aria-selected="true" data-slide="0"><span>01</span> Sound Doctrine</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="1"><span>02</span> Christian Living</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="2"><span>03</span> KJV Bible</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="3"><span>04</span> World Religions</button>
     </div>
 
     <div class="bkw-banner__stage">
-      <article class="bkw-banner__slide bkw-banner__slide--rubric is-active" role="tabpanel" data-index="0">
-        <span class="bkw-banner__watermark" aria-hidden="true">I</span>
+      <article class="bkw-banner__slide is-active" role="tabpanel" data-index="0">
+        <div class="bkw-banner__aside-num" aria-hidden="true">01</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__badge"><i data-lucide="scroll-text"></i> Pillar I · Sound Doctrine</span>
-            <span class="bkw-banner__count">{{ doctrines.length }} Studies</span>
+            <span class="bkw-banner__tag">VOL. I · SOUND DOCTRINE</span>
+            <span class="bkw-banner__count">{{ doctrines.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Ye Must Be Born Again</h3>
+          <h3 class="bkw-banner__title">Ye Must Be <em>Born Again</em></h3>
           <p class="bkw-banner__desc">Salvation by grace, eternal security, Calvinism vs. Free Grace, and church controversies — doctrinal issues weighed carefully against Scripture.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--gold" href="/contents/doctrines/ye-must-be-born-again/">Read Featured Study <i data-lucide="arrow-right"></i></a>
-            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-doctrines">Browse All {{ doctrines.length }}</a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/doctrines/ye-must-be-born-again/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-doctrines"><span>All {{ doctrines.length }} Studies</span></a>
           </div>
         </div>
       </article>
 
-      <article class="bkw-banner__slide bkw-banner__slide--verdigris" role="tabpanel" data-index="1" hidden>
-        <span class="bkw-banner__watermark" aria-hidden="true">II</span>
+      <article class="bkw-banner__slide" role="tabpanel" data-index="1" hidden>
+        <div class="bkw-banner__aside-num" aria-hidden="true">02</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__badge"><i data-lucide="flame"></i> Pillar II · Christian Applications</span>
-            <span class="bkw-banner__count">{{ applications.length }} Studies</span>
+            <span class="bkw-banner__tag">VOL. II · CHRISTIAN APPLICATIONS</span>
+            <span class="bkw-banner__count">{{ applications.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Sermon On The Mount</h3>
+          <h3 class="bkw-banner__title">Sermon On <em>The Mount</em></h3>
           <p class="bkw-banner__desc">Christ’s teachings, the parables, spiritual warfare, faith beyond knowledge, and biblical discernment applied to everyday Christian life.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--gold" href="/contents/applications/sermon-on-the-mount/">Read Featured Study <i data-lucide="arrow-right"></i></a>
-            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-applications">Browse All {{ applications.length }}</a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/applications/sermon-on-the-mount/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-applications"><span>All {{ applications.length }} Studies</span></a>
           </div>
         </div>
       </article>
 
-      <article class="bkw-banner__slide bkw-banner__slide--lapis" role="tabpanel" data-index="2" hidden>
-        <span class="bkw-banner__watermark" aria-hidden="true">III</span>
+      <article class="bkw-banner__slide" role="tabpanel" data-index="2" hidden>
+        <div class="bkw-banner__aside-num" aria-hidden="true">03</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__badge"><i data-lucide="book-open"></i> Pillar III · The King James Bible</span>
-            <span class="bkw-banner__count">{{ kjv.length }} Studies</span>
+            <span class="bkw-banner__tag">VOL. III · THE KING JAMES BIBLE</span>
+            <span class="bkw-banner__count">{{ kjv.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Read &amp; Understand KJV English</h3>
+          <h3 class="bkw-banner__title">Read &amp; Understand <em>KJV English</em></h3>
           <p class="bkw-banner__desc">Textual preservation, history, archaic words, personal pronouns, and verbs — equipping you to read the 1611 Scriptures with clarity and confidence.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--gold" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/">Read Featured Study <i data-lucide="arrow-right"></i></a>
-            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-kjv">Browse All {{ kjv.length }}</a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-kjv"><span>All {{ kjv.length }} Studies</span></a>
           </div>
         </div>
       </article>
 
-      <article class="bkw-banner__slide bkw-banner__slide--umber" role="tabpanel" data-index="3" hidden>
-        <span class="bkw-banner__watermark" aria-hidden="true">IV</span>
+      <article class="bkw-banner__slide" role="tabpanel" data-index="3" hidden>
+        <div class="bkw-banner__aside-num" aria-hidden="true">04</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__badge"><i data-lucide="compass"></i> Pillar IV · World Religions</span>
-            <span class="bkw-banner__count">{{ religions.length }} Studies</span>
+            <span class="bkw-banner__tag">VOL. IV · WORLD RELIGIONS</span>
+            <span class="bkw-banner__count">{{ religions.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Buddhism Salvation</h3>
+          <h3 class="bkw-banner__title">Buddhism <em>Salvation</em></h3>
           <p class="bkw-banner__desc">Unravelling Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and Chinese folk traditions through the lens of Biblical Christianity.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--gold" href="/contents/religions/buddhism-salvation/">Read Featured Study <i data-lucide="arrow-right"></i></a>
-            <a class="bkw-btn bkw-btn--ghost" href="#bkw-vol-religions">Browse All {{ religions.length }}</a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/religions/buddhism-salvation/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-religions"><span>All {{ religions.length }} Studies</span></a>
           </div>
         </div>
       </article>
 
-      <button type="button" class="bkw-banner__nav bkw-banner__nav--prev" data-dir="-1" aria-label="Previous topic"><i data-lucide="chevron-left"></i></button>
-      <button type="button" class="bkw-banner__nav bkw-banner__nav--next" data-dir="1" aria-label="Next topic"><i data-lucide="chevron-right"></i></button>
+      <div class="bkw-banner__controls">
+        <button type="button" class="bkw-banner__nav" data-dir="-1" aria-label="Previous topic"><i data-lucide="arrow-left"></i></button>
+        <button type="button" class="bkw-banner__nav" data-dir="1" aria-label="Next topic"><i data-lucide="arrow-right"></i></button>
+      </div>
     </div>
 
     <div class="bkw-banner__timer" aria-hidden="true"><span data-bkw-banner-bar></span></div>
   </div>
 </section>
 
+{%- macro bentoVolume(id, num, name, desc, items, spanClass) -%}
+<article class="bkw-bento__cell {{ spanClass }}" id="{{ id }}">
+  <header class="bkw-bento__head">
+    <span class="bkw-bento__num">VOL. {{ num }}</span>
+    <span class="bkw-bento__count">{{ items.length }} FOLIOS</span>
+  </header>
+  <h3 class="bkw-bento__title">{{ name }}</h3>
+  <p class="bkw-bento__desc">{{ desc }}</p>
+  <ul class="bkw-bento__list">
+    {%- for item in items %}{% if loop.index <= 5 %}
+    <li><a href="{{ item.url }}"><span>{{ item.title }}</span><i data-lucide="arrow-up-right"></i></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- if items.length > 5 %}
+  <details class="bkw-bento__more">
+    <summary><span class="bkw-bento__more-open">+ View all {{ items.length }} studies</span><span class="bkw-bento__more-close">− Show fewer</span></summary>
+    <ul class="bkw-bento__list">
+      {%- for item in items %}{% if loop.index > 5 %}
+      <li><a href="{{ item.url }}"><span>{{ item.title }}</span><i data-lucide="arrow-up-right"></i></a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+</article>
+{%- endmacro -%}
+
+<section class="bkw-bento-section" id="bkw-library" aria-labelledby="bkw-library-title">
+  <div class="bkw-section-head">
+    <span class="bkw-section-head__num">02</span>
+    <h2 id="bkw-library-title" class="bkw-section-head__title">The Four-Volume Archive</h2>
+    <span class="bkw-section-head__meta">{{ total }} TOTAL STUDIES</span>
+  </div>
+
+  <div class="bkw-bento">
+    {{ bentoVolume("bkw-vol-doctrines", "I", "Sound Doctrine", "Grace, salvation, eternal security, Calvinism, and church controversies weighed against Scripture.", doctrines, "bkw-bento__cell--wide") }}
+    {{ bentoVolume("bkw-vol-applications", "II", "Christian Applications", "The parables, Sermon on the Mount, spiritual warfare, faith, and biblical discernment for daily life.", applications, "bkw-bento__cell--narrow") }}
+    {{ bentoVolume("bkw-vol-kjv", "III", "The King James Bible", "Textual preservation, history, archaic vocabulary, pronouns, and verbs of the 1611 Authorized Version.", kjv, "bkw-bento__cell--narrow") }}
+    {{ bentoVolume("bkw-vol-religions", "IV", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and folk traditions examined from a Christian perspective.", religions, "bkw-bento__cell--wide") }}
+  </div>
+</section>
+
+<section class="bkw-ledger-section" aria-labelledby="bkw-latest-title">
+  <div class="bkw-section-head">
+    <span class="bkw-section-head__num">03</span>
+    <h2 id="bkw-latest-title" class="bkw-section-head__title">Newly Inscribed</h2>
+    <span class="bkw-section-head__meta">RECENT ADDITIONS</span>
+  </div>
+
+  <ol class="bkw-ledger">
+    {%- for item in latest %}
+    <li class="bkw-ledger__row">
+      <a href="{{ item.url }}">
+        <span class="bkw-ledger__date">{{ item.created | bkwDate }}</span>
+        <span class="bkw-ledger__title">{{ item.title }}</span>
+        <span class="bkw-ledger__folder">{{ item.folder }}</span>
+        <span class="bkw-ledger__go" aria-hidden="true">READ →</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<div class="bkw-section-head bkw-section-head--essay">
+  <span class="bkw-section-head__num">04</span>
+  <span class="bkw-section-head__title">Ministry Overview &amp; Resources</span>
+  <span class="bkw-section-head__meta">FOUNDATIONS</span>
+</div>
+
 <script>
   (function () {
+    /* Daily Scripture rotation */
+    var verses = [
+      ["Thy word is a lamp unto my feet, and a light unto my path.", "PSALM 119:105"],
+      ["For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "JOHN 3:16"],
+      ["The words of the LORD are pure words: as silver tried in a furnace of earth, purified seven times.", "PSALM 12:6"],
+      ["Heaven and earth shall pass away, but my words shall not pass away.", "MATTHEW 24:35"],
+      ["For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.", "EPHESIANS 2:8"],
+      ["So then faith cometh by hearing, and hearing by the word of God.", "ROMANS 10:17"],
+      ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "PROVERBS 3:5"],
+      ["The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", "ISAIAH 40:8"],
+      ["Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.", "JOHN 14:6"],
+      ["Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.", "2 TIMOTHY 2:15"],
+      ["Thy word have I hid in mine heart, that I might not sin against thee.", "PSALM 119:11"],
+      ["But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.", "ROMANS 5:8"],
+      ["In the beginning was the Word, and the Word was with God, and the Word was God.", "JOHN 1:1"],
+      ["I can do all things through Christ which strengtheneth me.", "PHILIPPIANS 4:13"],
+      ["And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", "ROMANS 8:28"],
+      ["The LORD is my shepherd; I shall not want.", "PSALM 23:1"],
+      ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "MATTHEW 11:28"],
+      ["And ye shall know the truth, and the truth shall make you free.", "JOHN 8:32"],
+      ["If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.", "1 JOHN 1:9"],
+      ["For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.", "ROMANS 6:23"],
+      ["And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand.", "JOHN 10:28"],
+      ["Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", "JOSHUA 1:9"]
+    ];
+    var now = new Date();
+    var day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    var v = verses[day % verses.length];
+    var fig = document.querySelector("[data-bkw-verse]");
+    if (fig) {
+      fig.querySelector(".bkw-verse__text").textContent = "“" + v[0] + "”";
+      fig.querySelector(".bkw-verse__ref").textContent = v[1];
+    }
+
+    /* 5-second auto-rotating Spotlight Banner */
     var banner = document.querySelector("[data-bkw-banner]");
     if (!banner) return;
     var slides = Array.prototype.slice.call(banner.querySelectorAll(".bkw-banner__slide"));
@@ -172,10 +300,7 @@
     }
 
     tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () {
-        go(i);
-        schedule();
-      });
+      tab.addEventListener("click", function () { go(i); schedule(); });
     });
 
     banner.querySelectorAll(".bkw-banner__nav").forEach(function (btn) {
@@ -197,98 +322,5 @@
     });
 
     schedule();
-  })();
-</script>
-
-{%- macro libraryCard(id, numeral, icon, name, desc, items, accent) -%}
-<article class="bkw-card bkw-card--{{ accent }}" id="{{ id }}">
-  <header class="bkw-card__head">
-    <span class="bkw-card__numeral">{{ numeral }}</span>
-    <span class="bkw-card__icon"><i data-lucide="{{ icon }}"></i></span>
-  </header>
-  <h3 class="bkw-card__title">{{ name }}</h3>
-  <p class="bkw-card__desc">{{ desc }}</p>
-  <ul class="bkw-card__list">
-    {%- for item in items %}{% if loop.index <= 4 %}
-    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-    {%- endif %}{% endfor %}
-  </ul>
-  {%- if items.length > 4 %}
-  <details class="bkw-card__more">
-    <summary><span class="bkw-card__more-open">Show all {{ items.length }} studies</span><span class="bkw-card__more-close">Show fewer</span> <i data-lucide="chevron-down"></i></summary>
-    <ul class="bkw-card__list">
-      {%- for item in items %}{% if loop.index > 4 %}
-      <li><a href="{{ item.url }}">{{ item.title }}</a></li>
-      {%- endif %}{% endfor %}
-    </ul>
-  </details>
-  {%- endif %}
-  <footer class="bkw-card__foot">{{ items.length }} studies</footer>
-</article>
-{%- endmacro -%}
-
-<section class="bkw-library" id="bkw-library" aria-labelledby="bkw-library-title">
-  <h2 id="bkw-library-title" class="bkw-section-title"><span>The Four-Volume Library</span></h2>
-  <p class="bkw-section-sub">Rightly dividing the word of truth across doctrine, Christian living, Scripture, and comparative religion.</p>
-  <div class="bkw-library__grid">
-    {{ libraryCard("bkw-vol-doctrines", "I", "scroll-text", "Sound Doctrine", "Grace, salvation, eternal security, Calvinism, and church controversies — doctrinal questions weighed carefully against Scripture.", doctrines, "rubric") }}
-    {{ libraryCard("bkw-vol-applications", "II", "flame", "Christian Applications", "The parables, the Sermon on the Mount, spiritual warfare, faith, and discernment — biblical truth applied to everyday life.", applications, "verdigris") }}
-    {{ libraryCard("bkw-vol-kjv", "III", "book-open", "The King James Bible", "Its history, textual preservation, archaic words, pronouns, and verbs — reading the Authorized Version with clarity and confidence.", kjv, "lapis") }}
-    {{ libraryCard("bkw-vol-religions", "IV", "compass", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and folk traditions — examined and contrasted from a Christian perspective.", religions, "umber") }}
-  </div>
-</section>
-
-<section class="bkw-latest" aria-labelledby="bkw-latest-title">
-  <h2 id="bkw-latest-title" class="bkw-section-title"><span>Newly Inscribed</span></h2>
-  <p class="bkw-section-sub">The most recent studies added across all four volumes.</p>
-  <ol class="bkw-latest__list">
-    {%- for item in latest %}
-    <li class="bkw-latest__item">
-      <a href="{{ item.url }}">
-        <span class="bkw-latest__date">{{ item.created | bkwDate }}</span>
-        <span class="bkw-latest__title">{{ item.title }}</span>
-        <span class="bkw-latest__folder">{{ item.folder }}</span>
-      </a>
-    </li>
-    {%- endfor %}
-  </ol>
-</section>
-
-<div class="bkw-section-title bkw-section-title--intro"><span>About the Ministry</span></div>
-
-<script>
-  (function () {
-    var verses = [
-      ["Thy word is a lamp unto my feet, and a light unto my path.", "Psalm 119:105"],
-      ["For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "John 3:16"],
-      ["The words of the LORD are pure words: as silver tried in a furnace of earth, purified seven times.", "Psalm 12:6"],
-      ["Heaven and earth shall pass away, but my words shall not pass away.", "Matthew 24:35"],
-      ["For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.", "Ephesians 2:8"],
-      ["So then faith cometh by hearing, and hearing by the word of God.", "Romans 10:17"],
-      ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.", "Proverbs 3:5"],
-      ["The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", "Isaiah 40:8"],
-      ["Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.", "John 14:6"],
-      ["Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.", "2 Timothy 2:15"],
-      ["Thy word have I hid in mine heart, that I might not sin against thee.", "Psalm 119:11"],
-      ["But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.", "Romans 5:8"],
-      ["In the beginning was the Word, and the Word was with God, and the Word was God.", "John 1:1"],
-      ["I can do all things through Christ which strengtheneth me.", "Philippians 4:13"],
-      ["And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", "Romans 8:28"],
-      ["The LORD is my shepherd; I shall not want.", "Psalm 23:1"],
-      ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "Matthew 11:28"],
-      ["And ye shall know the truth, and the truth shall make you free.", "John 8:32"],
-      ["If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.", "1 John 1:9"],
-      ["For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.", "Romans 6:23"],
-      ["And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand.", "John 10:28"],
-      ["Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", "Joshua 1:9"]
-    ];
-    var now = new Date();
-    var day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-    var v = verses[day % verses.length];
-    var fig = document.querySelector("[data-bkw-verse]");
-    if (fig) {
-      fig.querySelector(".bkw-verse__text").textContent = "“" + v[0] + "”";
-      fig.querySelector(".bkw-verse__ref").textContent = v[1];
-    }
   })();
 </script>

@@ -1,13 +1,17 @@
-{#- Theme toggle, back-to-top and the small enhancements of the manuscript theme. -#}
-<button type="button" class="bkw-theme-toggle" aria-label="Toggle day / candlelight reading mode" title="Day / Candlelight">
+{#- Theme toggle, back-to-top, bespoke editorial cursor, magnetic buttons, scroll-progress & reveals. -#}
+<button type="button" class="bkw-theme-toggle bkw-mag" aria-label="Toggle Paper / Ink theme" title="Paper / Ink Mode">
   <span class="bkw-theme-toggle__sun"><i data-lucide="sun"></i></span>
   <span class="bkw-theme-toggle__moon"><i data-lucide="moon"></i></span>
 </button>
-<button type="button" class="bkw-top" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+<button type="button" class="bkw-top bkw-mag" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+<div class="bkw-cursor" aria-hidden="true"><span class="bkw-cursor__dot"></span><span class="bkw-cursor__ring"></span></div>
+
 <script>
   (function () {
     var root = document.documentElement;
     var body = document.body;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer = window.matchMedia("(pointer: fine)").matches;
 
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
@@ -22,19 +26,21 @@
       root.classList.add("bkw-theme-anim");
       applyTheme(next);
       try { localStorage.setItem("bkw-theme", next); } catch (e) {}
-      setTimeout(function () { root.classList.remove("bkw-theme-anim"); }, 600);
+      setTimeout(function () { root.classList.remove("bkw-theme-anim"); }, 450);
     });
 
-    /* Reading progress + back to top */
+    /* Reading progress rail + live percentage readout + back-to-top */
     var bar = document.querySelector(".bkw-progress span");
+    var pct = document.querySelector("[data-bkw-pct]");
     var topBtn = document.querySelector(".bkw-top");
     var ticking = false;
     function onScroll() {
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
-      var ratio = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
       if (bar) bar.style.transform = "scaleX(" + ratio + ")";
-      if (topBtn) topBtn.classList.toggle("is-visible", h.scrollTop > 900);
+      if (pct) pct.textContent = String(Math.round(ratio * 100)).padStart(2, "0") + "%";
+      if (topBtn) topBtn.classList.toggle("is-visible", h.scrollTop > 700);
       ticking = false;
     }
     window.addEventListener("scroll", function () {
@@ -43,11 +49,61 @@
     onScroll();
     topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
+    /* Magnetic buttons (hardware-accelerated translate3d) */
+    if (!reduce && finePointer) {
+      document.querySelectorAll(".bkw-mag").forEach(function (el) {
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          var dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.transform = "";
+        });
+      });
+
+      /* Bespoke precision ink-ring cursor */
+      var cursor = document.querySelector(".bkw-cursor");
+      var dot = cursor && cursor.querySelector(".bkw-cursor__dot");
+      var ring = cursor && cursor.querySelector(".bkw-cursor__ring");
+      if (cursor && dot && ring) {
+        var mx = -100, my = -100, rx = -100, ry = -100, visible = false;
+        window.addEventListener("mousemove", function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!visible) {
+            visible = true;
+            rx = mx; ry = my;
+            cursor.classList.add("is-visible");
+          }
+          dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", function () {
+          visible = false;
+          cursor.classList.remove("is-visible");
+        });
+
+        document.addEventListener("mouseover", function (e) {
+          var interactive = e.target.closest("a, button, summary, input, textarea, .foldername-wrapper, .search-button");
+          cursor.classList.toggle("is-hover", Boolean(interactive));
+        });
+
+        (function loop() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+          requestAnimationFrame(loop);
+        })();
+      }
+    }
+
     var main = document.querySelector("main.content");
     if (!main) return;
 
-    /* Illuminated drop cap on the first real paragraph of a study */
-    if (!main.querySelector(".bkw-hero")) {
+    /* Editorial drop cap on study opening paragraph */
+    if (!main.querySelector(".bkw-masthead")) {
       var paras = main.querySelectorAll(":scope > p");
       for (var i = 0; i < paras.length; i++) {
         var p = paras[i];
@@ -59,9 +115,8 @@
       }
     }
 
-    /* Gentle reveal of sections as they scroll into view */
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var targets = main.querySelectorAll(":scope > h1, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote, .bkw-card, .bkw-latest__item, .bkw-stat");
+    /* Hardware-accelerated scroll reveals */
+    var targets = main.querySelectorAll(".bkw-bento__cell, .bkw-ledger__row, .bkw-section-head, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote");
     if (reduce || !("IntersectionObserver" in window)) {
       targets.forEach(function (el) { el.classList.add("bkw-in"); });
       return;
@@ -73,9 +128,10 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    targets.forEach(function (el) {
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    targets.forEach(function (el, idx) {
       el.classList.add("bkw-reveal");
+      el.style.transitionDelay = Math.min((idx % 4) * 55, 165) + "ms";
       io.observe(el);
     });
   })();

@@ -1,0 +1,19 @@
+{#- Tactile Paper & Ink Editorial: Fraunces (display) + Plus Jakarta Sans (body) + JetBrains Mono (indices/UI). -#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f2ece1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bkw-theme");
+      if (saved === "dark" || saved === "light") theme = saved;
+    } catch (e) {}
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+    root.classList.add("bkw-js");
+  })();
+</script>

@@ -1,0 +1,255 @@
+{#- Sticky editorial top navigation bar with Home button + 4-pillar dropdown menus, progress rail, back-to-top & micro-interactions. -#}
+{%- set navDoctrines = collections.note | bkwFolder("Doctrines") -%}
+{%- set navApplications = collections.note | bkwFolder("Applications") -%}
+{%- set navKjv = collections.note | bkwFolder("KJV Bible") -%}
+{%- set navReligions = collections.note | bkwFolder("Religions") -%}
+
+{%- macro navDropdown(num, label, href, items, cols) -%}
+<div class="bkw-topnav__item">
+  <a class="bkw-topnav__trigger" href="{{ href }}">
+    <span class="bkw-topnav__num">{{ num }}</span>{{ label }}<i data-lucide="chevron-down"></i>
+  </a>
+  <div class="bkw-topnav__panel {% if cols == 2 %}bkw-topnav__panel--wide{% endif %}" role="menu" aria-label="{{ label }} studies">
+    <div class="bkw-topnav__panel-head">
+      <span>VOL. {{ num }} · {{ label }}</span>
+      <a href="{{ href }}">VIEW SECTION ↗</a>
+    </div>
+    <ul class="bkw-topnav__panel-list">
+      {%- for item in items %}
+      <li><a href="{{ item.url }}" role="menuitem">{{ item.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+{%- endmacro -%}
+
+<div class="bkw-progress" aria-hidden="true"><span></span></div>
+<header class="bkw-topnav" role="banner">
+  <div class="bkw-topnav__inner">
+    <div class="bkw-topnav__left">
+      <a class="bkw-topnav__home-btn" href="/" aria-label="Return to Home page">
+        <i data-lucide="home"></i><span>HOME</span>
+      </a>
+      <a class="bkw-topnav__brand" href="/">
+        <span class="bkw-topnav__name">Bible <em>Knowledge</em> Web</span>
+      </a>
+    </div>
+
+    <nav class="bkw-topnav__links" aria-label="Primary navigation">
+      {{ navDropdown("01", "Doctrine", "/#bkw-vol-doctrines", navDoctrines, 2) }}
+      {{ navDropdown("02", "Christian Applications", "/#bkw-vol-applications", navApplications, 2) }}
+      {{ navDropdown("03", "The King James Bible", "/#bkw-vol-kjv", navKjv, 1) }}
+      {{ navDropdown("04", "World Religions", "/#bkw-vol-religions", navReligions, 1) }}
+    </nav>
+
+    <div class="bkw-topnav__utils">
+      <button type="button" class="bkw-topnav__search" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search studies">
+        <i data-lucide="search"></i>
+      </button>
+      <div class="bkw-scroll-readout" aria-hidden="true">
+        <span class="bkw-scroll-readout__label">READ</span>
+        <span class="bkw-scroll-readout__pct" data-bkw-pct>00%</span>
+      </div>
+      <button type="button" class="bkw-theme-toggle" aria-label="Toggle Paper / Ink theme" title="Paper / Ink Mode">
+        <span class="bkw-theme-toggle__sun"><i data-lucide="sun"></i></span>
+        <span class="bkw-theme-toggle__moon"><i data-lucide="moon"></i></span>
+      </button>
+      <button type="button" class="bkw-topnav__menu-btn" data-bkw-menu-toggle aria-expanded="false" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+  <nav class="bkw-topnav__drawer" data-bkw-drawer aria-label="Mobile navigation" hidden>
+    <a class="bkw-topnav__drawer-home" href="/"><i data-lucide="home"></i> Home</a>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>01</span> Doctrine ({{ navDoctrines.length }})</summary>
+      <ul>{% for item in navDoctrines %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>02</span> Christian Applications ({{ navApplications.length }})</summary>
+      <ul>{% for item in navApplications %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>03</span> The King James Bible ({{ navKjv.length }})</summary>
+      <ul>{% for item in navKjv %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>04</span> World Religions ({{ navReligions.length }})</summary>
+      <ul>{% for item in navReligions %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+  </nav>
+</header>
+<button type="button" class="bkw-top bkw-mag" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
+<div class="bkw-cursor" aria-hidden="true"><span class="bkw-cursor__dot"></span><span class="bkw-cursor__ring"></span></div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var body = document.body;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      body.classList.remove("theme-light", "theme-dark");
+      body.classList.add("theme-" + theme);
+    }
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+    document.querySelector(".bkw-theme-toggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.classList.add("bkw-theme-anim");
+      applyTheme(next);
+      try { localStorage.setItem("bkw-theme", next); } catch (e) {}
+      setTimeout(function () { root.classList.remove("bkw-theme-anim"); }, 450);
+    });
+
+    /* Mobile topbar menu drawer */
+    var menuBtn = document.querySelector("[data-bkw-menu-toggle]");
+    var drawer = document.querySelector("[data-bkw-drawer]");
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener("click", function () {
+        var open = drawer.hidden;
+        drawer.hidden = !open;
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          drawer.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    /* Highlight Home link when on home page */
+    if (location.pathname === "/" || location.pathname === "/index.html") {
+      document.querySelectorAll('.bkw-topnav__links a[href="/"]').forEach(function (a) {
+        a.classList.add("is-current");
+      });
+    }
+
+    /* Reading progress rail + live percentage readout + back-to-top */
+    var bar = document.querySelector(".bkw-progress span");
+    var pct = document.querySelector("[data-bkw-pct]");
+    var topBtn = document.querySelector(".bkw-top");
+    var ticking = false;
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+      if (bar) bar.style.transform = "scaleX(" + ratio + ")";
+      if (pct) pct.textContent = String(Math.round(ratio * 100)).padStart(2, "0") + "%";
+      if (topBtn) topBtn.classList.toggle("is-visible", h.scrollTop > 700);
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+    topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    /* Magnetic buttons (hardware-accelerated translate3d) */
+    if (!reduce && finePointer) {
+      document.querySelectorAll(".bkw-mag").forEach(function (el) {
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          var dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.transform = "";
+        });
+      });
+
+      /* Bespoke precision ink-ring cursor */
+      var cursor = document.querySelector(".bkw-cursor");
+      var dot = cursor && cursor.querySelector(".bkw-cursor__dot");
+      var ring = cursor && cursor.querySelector(".bkw-cursor__ring");
+      if (cursor && dot && ring) {
+        var mx = -100, my = -100, rx = -100, ry = -100, visible = false;
+        window.addEventListener("mousemove", function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!visible) {
+            visible = true;
+            rx = mx; ry = my;
+            cursor.classList.add("is-visible");
+          }
+          dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", function () {
+          visible = false;
+          cursor.classList.remove("is-visible");
+        });
+
+        document.addEventListener("mouseover", function (e) {
+          var interactive = e.target.closest("a, button, summary, input, textarea, .foldername-wrapper, .search-button");
+          cursor.classList.toggle("is-hover", Boolean(interactive));
+        });
+
+        (function loop() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+          requestAnimationFrame(loop);
+        })();
+      }
+    }
+
+    /* Editorial TOC polish: strip clashing emojis from TOC labels & add monospace indices */
+    var tocNav = document.querySelector(".sidebar .toc-container");
+    if (tocNav) {
+      var emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0E}\u{FE0F}\u{200D}]/gu;
+      tocNav.querySelectorAll("a").forEach(function (a) {
+        var cleaned = a.textContent.replace(emojiRe, "").replace(/\s+/g, " ").trim();
+        if (cleaned) a.textContent = cleaned;
+      });
+      var topItems = tocNav.querySelectorAll(":scope > nav > ol > li > a, :scope > ol > li > a");
+      topItems.forEach(function (a, i) {
+        var idx = document.createElement("span");
+        idx.className = "bkw-toc-num";
+        idx.textContent = String(i + 1).padStart(2, "0");
+        a.prepend(idx);
+      });
+    }
+
+    var main = document.querySelector("main.content");
+    if (!main) return;
+
+    /* Editorial drop cap on study opening paragraph */
+    if (!main.querySelector(".bkw-masthead")) {
+      var paras = main.querySelectorAll(":scope > p");
+      for (var i = 0; i < paras.length; i++) {
+        var p = paras[i];
+        var text = (p.textContent || "").trim();
+        if (!p.querySelector("img, iframe, script") && text.length > 120 && /^[A-Za-z]/.test(text)) {
+          p.classList.add("bkw-dropcap");
+          break;
+        }
+      }
+    }
+
+    /* Hardware-accelerated scroll reveals */
+    var targets = main.querySelectorAll(".bkw-bento__cell, .bkw-ledger__row, .bkw-section-head, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote");
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("bkw-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("bkw-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    targets.forEach(function (el, idx) {
+      el.classList.add("bkw-reveal");
+      el.style.transitionDelay = Math.min((idx % 4) * 55, 165) + "ms";
+      io.observe(el);
+    });
+  })();
+</script>

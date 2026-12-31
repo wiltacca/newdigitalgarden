@@ -1,0 +1,19 @@
+{#- Editorial study header chrome: breadcrumb index, reading time & volume tag. -#}
+{%- set bkwLib = collections.note | bkwLibraryOf(page.url) -%}
+<div class="bkw-study-bar">
+  <nav class="bkw-crumbs" aria-label="Breadcrumb">
+    <a href="/" class="bkw-crumbs__home">INDEX</a>
+    <span class="bkw-crumbs__sep" aria-hidden="true">/</span>
+    {%- if bkwLib %}
+    <a href="/#bkw-library" class="bkw-crumbs__lib">VOL. {{ bkwLib.numeral }} — {{ bkwLib.label }}</a>
+    {%- else %}
+    <span class="bkw-crumbs__lib">STUDY</span>
+    {%- endif %}
+  </nav>
+  <div class="bkw-meta">
+    <span class="bkw-meta__item">{{ content | bkwReadingTime }} MIN READ</span>
+    <span class="bkw-meta__dot" aria-hidden="true">·</span>
+    <span class="bkw-meta__item">{% if bkwLib %}{{ bkwLib.label }}{% else %}Biblical Study{% endif %}</span>
+  </div>
+</div>
+<div class="bkw-rule-accent" aria-hidden="true"></div>

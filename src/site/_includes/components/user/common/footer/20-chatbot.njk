@@ -1,0 +1,288 @@
+{#- Tactile Paper & Ink AI Study Assistant (site-wide, grounded in /searchIndex.json + open knowledge via /api/chat). -#}
+<div class="bkw-chat" data-bkw-chat>
+  <button type="button" class="bkw-chat__launcher bkw-mag" data-bkw-chat-toggle aria-expanded="false" aria-controls="bkw-chat-panel" aria-label="Open BKW AI Study Assistant" title="Ask BKW AI">
+    <svg class="bkw-chat__robot" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+      <line x1="16" y1="6.5" x2="16" y2="10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+      <rect class="bkw-chat__antenna" x="14.2" y="3.5" width="3.6" height="3.6" fill="currentColor"/>
+      <rect x="6" y="10.5" width="20" height="15.5" stroke="currentColor" stroke-width="1.7"/>
+      <line x1="3.5" y1="15.5" x2="6" y2="15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="3.5" y1="20.5" x2="6" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="26" y1="15.5" x2="28.5" y2="15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="26" y1="20.5" x2="28.5" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <rect class="bkw-chat__eye" x="10.5" y="15" width="3.2" height="3.2" fill="currentColor"/>
+      <rect class="bkw-chat__eye" x="18.3" y="15" width="3.2" height="3.2" fill="currentColor"/>
+      <line x1="11.5" y1="22" x2="20.5" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </svg>
+  </button>
+
+  <section id="bkw-chat-panel" class="bkw-chat__panel" data-bkw-chat-panel role="dialog" aria-label="BKW AI Study Assistant" hidden>
+    <header class="bkw-chat__head">
+      <div>
+        <p class="bkw-chat__kicker">AI ASSISTANT · ARCHIVE &amp; OPEN TOPICS</p>
+        <h2 class="bkw-chat__title">BKW <em>Study Companion</em></h2>
+      </div>
+      <div class="bkw-chat__head-actions">
+        <button type="button" class="bkw-chat__icon-btn" data-bkw-chat-clear title="Clear conversation" aria-label="Clear conversation"><i data-lucide="rotate-ccw"></i></button>
+        <button type="button" class="bkw-chat__icon-btn" data-bkw-chat-close title="Close assistant" aria-label="Close assistant"><i data-lucide="x"></i></button>
+      </div>
+    </header>
+
+    <div class="bkw-chat__messages" data-bkw-chat-messages>
+      <div class="bkw-chat__msg bkw-chat__msg--assistant">
+        <p class="bkw-chat__role">BKW AI</p>
+        <div class="bkw-chat__bubble">
+          <p>Welcome to <strong>Bible Knowledge Web</strong>. Ask me anything about the 61 studies in this archive (<em>Doctrine</em>, <em>Christian Applications</em>, <em>The King James Bible</em>, <em>World Religions</em>) — or any topic beyond this website.</p>
+        </div>
+      </div>
+
+      <div class="bkw-chat__prompts" data-bkw-chat-prompts>
+        <button type="button" data-prompt="What does this website teach about Once Saved Always Saved and Eternal Security?">Eternal Security &amp; Free Grace</button>
+        <button type="button" data-prompt="How can I apply the Sermon on the Mount to daily Christian life?">Applying the Sermon on the Mount</button>
+        <button type="button" data-prompt="How do KJV personal pronouns like thee, thou, and ye work?">Understanding KJV Pronouns</button>
+        <button type="button" data-prompt="How does Buddhism's view of salvation compare to Biblical Christianity?">Buddhism vs. Christianity</button>
+      </div>
+    </div>
+
+    <form class="bkw-chat__form" data-bkw-chat-form>
+      <input type="text" name="q" placeholder="Ask about this site or any topic..." autocomplete="off" required aria-label="Ask a question" />
+      <button type="submit" aria-label="Send message"><i data-lucide="arrow-up-right"></i></button>
+    </form>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-bkw-chat]");
+    if (!root) return;
+    var toggleBtn = root.querySelector("[data-bkw-chat-toggle]");
+    var panel = root.querySelector("[data-bkw-chat-panel]");
+    var closeBtn = root.querySelector("[data-bkw-chat-close]");
+    var clearBtn = root.querySelector("[data-bkw-chat-clear]");
+    var list = root.querySelector("[data-bkw-chat-messages]");
+    var promptsEl = root.querySelector("[data-bkw-chat-prompts]");
+    var form = root.querySelector("[data-bkw-chat-form]");
+    var input = form.querySelector("input");
+    var submitBtn = form.querySelector("button[type='submit']");
+
+    var STORAGE_KEY = "bkw-chat-history-v1";
+    var history = [];
+    var searchIndex = null;
+    var busy = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderMarkdown(text) {
+      var safe = escapeHtml(text);
+      safe = safe.replace(/\[([^\]]+)\]\((\/[^\s)]+|https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+        var ext = url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return '<a href="' + url + '"' + ext + ">" + label + "</a>";
+      });
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      var lines = safe.split(/\n/);
+      var out = [];
+      var inList = false;
+      lines.forEach(function (line) {
+        var trimmed = line.trim();
+        if (/^[-*•]\s+/.test(trimmed)) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push("<li>" + trimmed.replace(/^[-*•]\s+/, "") + "</li>");
+        } else {
+          if (inList) { out.push("</ul>"); inList = false; }
+          if (trimmed) out.push("<p>" + trimmed + "</p>");
+        }
+      });
+      if (inList) out.push("</ul>");
+      return out.join("") || "<p></p>";
+    }
+
+    function saveHistory() {
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-12))); } catch (e) {}
+    }
+
+    function appendMessage(role, content) {
+      if (promptsEl) promptsEl.hidden = true;
+      var wrap = document.createElement("div");
+      wrap.className = "bkw-chat__msg bkw-chat__msg--" + role;
+      var label = document.createElement("p");
+      label.className = "bkw-chat__role";
+      label.textContent = role === "user" ? "YOU" : "BKW AI";
+      var bubble = document.createElement("div");
+      bubble.className = "bkw-chat__bubble";
+      bubble.innerHTML = role === "user" ? "<p>" + escapeHtml(content) + "</p>" : renderMarkdown(content);
+      wrap.appendChild(label);
+      wrap.appendChild(bubble);
+      list.appendChild(wrap);
+      list.scrollTop = list.scrollHeight;
+      return bubble;
+    }
+
+    function loadSearchIndex() {
+      if (searchIndex) return Promise.resolve(searchIndex);
+      return fetch("/searchIndex.json")
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (data) { searchIndex = Array.isArray(data) ? data : []; return searchIndex; })
+        .catch(function () { searchIndex = []; return []; });
+    }
+
+    function findSiteContext(query) {
+      if (!searchIndex || !searchIndex.length) return [];
+      var stop = { what:1, does:1, this:1, site:1, website:1, about:1, with:1, from:1, that:1, have:1, how:1, the:1, and:1, for:1, are:1, can:1, you:1, tell:1, explain:1, why:1 };
+      var terms = query.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (t) { return t.length > 2 && !stop[t]; });
+      if (!terms.length) return [];
+      var scored = [];
+      for (var i = 0; i < searchIndex.length; i++) {
+        var doc = searchIndex[i];
+        if (!doc || !doc.url || !doc.title) continue;
+        var titleL = String(doc.title).toLowerCase();
+        var contentStr = String(doc.content || "");
+        var contentL = contentStr.toLowerCase();
+        var score = 0;
+        var firstPos = -1;
+        for (var j = 0; j < terms.length; j++) {
+          var t = terms[j];
+          if (titleL.indexOf(t) !== -1) score += 8;
+          var idx = contentL.indexOf(t);
+          if (idx !== -1) {
+            score += 2;
+            if (firstPos === -1) firstPos = idx;
+          }
+        }
+        if (score > 0) {
+          var start = firstPos > 140 ? firstPos - 140 : 0;
+          var excerpt = contentStr.slice(start, start + 820).replace(/\s+/g, " ").trim();
+          scored.push({ score: score, title: doc.title, url: doc.url, excerpt: excerpt });
+        }
+      }
+      scored.sort(function (a, b) { return b.score - a.score; });
+      return scored.slice(0, 4).map(function (s) {
+        return { title: s.title, url: s.url, excerpt: s.excerpt };
+      });
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      root.classList.toggle("is-open", open);
+      if (open) {
+        loadSearchIndex();
+        setTimeout(function () { input.focus(); }, 60);
+      }
+    }
+
+    toggleBtn.addEventListener("click", function () { setOpen(panel.hidden); });
+    closeBtn.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) setOpen(false);
+    });
+
+    clearBtn.addEventListener("click", function () {
+      history = [];
+      saveHistory();
+      list.querySelectorAll(".bkw-chat__msg:not(:first-child)").forEach(function (n) { n.remove(); });
+      if (promptsEl) promptsEl.hidden = false;
+    });
+
+    async function sendQuery(text) {
+      if (busy || !text.trim()) return;
+      busy = true;
+      submitBtn.disabled = true;
+      var userText = text.trim();
+      history.push({ role: "user", content: userText });
+      saveHistory();
+      appendMessage("user", userText);
+      var replyBubble = appendMessage("assistant", "Thinking...");
+      replyBubble.classList.add("is-loading");
+
+      await loadSearchIndex();
+      var siteContext = findSiteContext(userText);
+
+      try {
+        var res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history.slice(-10), siteContext: siteContext })
+        });
+        if (!res.ok) {
+          var errData = await res.json().catch(function () { return {}; });
+          throw new Error(errData.error || "Request failed (" + res.status + ")");
+        }
+        var ct = res.headers.get("content-type") || "";
+        var fullText = "";
+        replyBubble.classList.remove("is-loading");
+        if (ct.indexOf("text/event-stream") !== -1 && res.body) {
+          var reader = res.body.getReader();
+          var decoder = new TextDecoder();
+          var buf = "";
+          while (true) {
+            var step = await reader.read();
+            if (step.done) break;
+            buf += decoder.decode(step.value, { stream: true });
+            var parts = buf.split("\n\n");
+            buf = parts.pop() || "";
+            for (var k = 0; k < parts.length; k++) {
+              var line = parts[k].trim();
+              if (!line.startsWith("data:")) continue;
+              var payload = line.slice(5).trim();
+              if (payload === "[DONE]") continue;
+              try {
+                var parsed = JSON.parse(payload);
+                if (parsed.delta) {
+                  fullText += parsed.delta;
+                  replyBubble.innerHTML = renderMarkdown(fullText);
+                  list.scrollTop = list.scrollHeight;
+                } else if (parsed.error) {
+                  throw new Error(parsed.error);
+                }
+              } catch (e) {}
+            }
+          }
+        } else {
+          var data = await res.json();
+          fullText = data.reply || data.error || "No response received.";
+          replyBubble.innerHTML = renderMarkdown(fullText);
+        }
+        if (fullText) {
+          history.push({ role: "assistant", content: fullText });
+          saveHistory();
+        }
+      } catch (err) {
+        replyBubble.classList.remove("is-loading");
+        replyBubble.innerHTML = renderMarkdown("Sorry, I couldn't reach the AI service right now (" + (err.message || "error") + "). Please try again in a moment.");
+      } finally {
+        busy = false;
+        submitBtn.disabled = false;
+        list.scrollTop = list.scrollHeight;
+      }
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = input.value;
+      input.value = "";
+      sendQuery(val);
+    });
+
+    root.querySelectorAll("[data-prompt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sendQuery(btn.getAttribute("data-prompt") || "");
+      });
+    });
+
+    /* Restore prior session history if navigating between pages */
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved) && saved.length) {
+        history = saved;
+        saved.forEach(function (m) { appendMessage(m.role, m.content); });
+      }
+    } catch (e) {}
+  })();
+</script>

@@ -71,13 +71,14 @@ body.theme-dark {
   --accent-wash: var(--bkw-accent-wash);
 
   --dg-content-max-width: 900px;
-  --dg-content-padding-top: 48px;
+  --dg-content-padding-top: 86px;
   --dg-content-font-size: 16.5px;
   --dg-content-line-height: 1.72;
   --dg-filetree-width: 0px;
   --dg-filetree-min-width: 0px;
   --dg-filetree-gap: 0px;
   --dg-filetree-title-size: 16px;
+  --dg-sidebar-top: 84px;
   --dg-sidebar-gap: 48px;
   --dg-sidebar-max-width: 280px;
   --dg-graph-bg: var(--bkw-paper);
@@ -129,19 +130,189 @@ body.theme-dark {
   }
 }
 
-.bkw-scroll-readout {
+/* ==========================================================================
+   Sticky Editorial Top Navigation Bar (Home + 4 Pillars + Search + Utils)
+   ========================================================================== */
+.bkw-topnav {
   position: fixed;
-  top: 14px;
-  right: 72px;
-  z-index: 60;
+  top: 3px;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: color-mix(in srgb, var(--bkw-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bkw-ink);
+}
+
+.bkw-topnav__inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  height: 54px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.bkw-topnav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none !important;
+  color: var(--bkw-ink) !important;
+  white-space: nowrap;
+}
+
+.bkw-topnav__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--bkw-accent);
+  flex-shrink: 0;
+}
+
+.bkw-topnav__name {
+  font-family: var(--bkw-font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  em {
+    font-style: italic;
+    color: var(--bkw-accent);
+  }
+}
+
+.bkw-topnav__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.35rem;
+
+  a {
+    font-family: var(--bkw-font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    color: var(--bkw-ink-muted) !important;
+    padding: 4px 0;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+
+    span {
+      color: var(--bkw-accent);
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    &:hover,
+    &.is-current {
+      color: var(--bkw-ink) !important;
+      border-bottom-color: var(--bkw-accent);
+    }
+  }
+}
+
+.bkw-topnav__utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bkw-topnav__search {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 5px 10px;
+  height: 34px;
+  padding: 0 11px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--bkw-rule) !important;
+  color: var(--bkw-ink-muted) !important;
+  font-family: var(--bkw-font-mono) !important;
+  font-size: 0.66rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+
+  svg, i {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:hover {
+    border-color: var(--bkw-ink) !important;
+    color: var(--bkw-ink) !important;
+    background: var(--bkw-paper-alt) !important;
+  }
+}
+
+.bkw-topnav__menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--bkw-ink) !important;
+  color: var(--bkw-ink) !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg, i {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.bkw-topnav__drawer {
+  border-top: 1px solid var(--bkw-rule);
   background: var(--bkw-paper);
+  padding: 0.5rem 20px 1rem;
+  display: flex;
+  flex-direction: column;
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    font-family: var(--bkw-font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    color: var(--bkw-ink) !important;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--bkw-rule);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: var(--bkw-accent);
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+  }
+}
+
+.bkw-scroll-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 9px;
+  background: var(--bkw-paper-alt);
   border: 1px solid var(--bkw-rule);
   font-family: var(--bkw-font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.12em;
   color: var(--bkw-ink-muted);
   pointer-events: none;
@@ -411,7 +582,7 @@ body.theme-dark {
 
 /* Hide redundant default WELCOME header on Home */
 main.content:has(.bkw-masthead) {
-  padding-top: 22px;
+  padding-top: 84px;
 
   > header {
     display: none;
@@ -1729,9 +1900,33 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 }
 
 /* ==========================================================================
-   Floating Theme Toggle & Back-to-Top (Sharp Architectural Squares)
+   Theme Toggle (inside Topbar) & Floating Back-to-Top
    ========================================================================== */
-.bkw-theme-toggle,
+.bkw-theme-toggle {
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bkw-paper) !important;
+  color: var(--bkw-ink) !important;
+  border: 1px solid var(--bkw-ink) !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: var(--bkw-ink) !important;
+    color: var(--bkw-paper) !important;
+  }
+
+  svg, i {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 .bkw-top {
   position: fixed;
   right: 20px;
@@ -1759,10 +1954,6 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
     width: 17px;
     height: 17px;
   }
-}
-
-.bkw-theme-toggle {
-  top: 14px;
 }
 
 :root[data-theme="light"] .bkw-theme-toggle__sun { display: none; }
@@ -1807,23 +1998,27 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1000px) {
-  .bkw-scroll-readout {
+  .bkw-topnav__links,
+  .bkw-scroll-readout,
+  .bkw-topnav__search span {
     display: none;
   }
 
-  .bkw-theme-toggle {
-    top: auto;
-    bottom: 76px;
-    right: 16px;
+  .bkw-topnav__menu-btn {
+    display: inline-flex;
+  }
+
+  .bkw-topnav__inner {
+    padding: 0 16px;
   }
 
   .bkw-top {
-    bottom: 126px;
+    bottom: 92px;
     right: 16px;
   }
 
   main.content:has(.bkw-masthead) {
-    padding-top: 74px;
+    padding-top: 76px;
   }
 }
 

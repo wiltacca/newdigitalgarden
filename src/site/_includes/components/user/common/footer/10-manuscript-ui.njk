@@ -1,13 +1,45 @@
-{#- Progress rail, live scroll readout, theme toggle, back-to-top, bespoke editorial cursor, magnetic buttons & reveals. -#}
+{#- Sticky editorial top navigation bar, progress rail, back-to-top, bespoke cursor, magnetic buttons & reveals. -#}
 <div class="bkw-progress" aria-hidden="true"><span></span></div>
-<div class="bkw-scroll-readout" aria-hidden="true">
-  <span class="bkw-scroll-readout__label">READ</span>
-  <span class="bkw-scroll-readout__pct" data-bkw-pct>00%</span>
-</div>
-<button type="button" class="bkw-theme-toggle bkw-mag" aria-label="Toggle Paper / Ink theme" title="Paper / Ink Mode">
-  <span class="bkw-theme-toggle__sun"><i data-lucide="sun"></i></span>
-  <span class="bkw-theme-toggle__moon"><i data-lucide="moon"></i></span>
-</button>
+<header class="bkw-topnav" role="banner">
+  <div class="bkw-topnav__inner">
+    <a class="bkw-topnav__brand" href="/">
+      <span class="bkw-topnav__dot" aria-hidden="true"></span>
+      <span class="bkw-topnav__name">Bible <em>Knowledge</em> Web</span>
+    </a>
+
+    <nav class="bkw-topnav__links" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#bkw-vol-doctrines"><span>01</span> Doctrine</a>
+      <a href="/#bkw-vol-applications"><span>02</span> Applications</a>
+      <a href="/#bkw-vol-kjv"><span>03</span> KJV Bible</a>
+      <a href="/#bkw-vol-religions"><span>04</span> Religions</a>
+    </nav>
+
+    <div class="bkw-topnav__utils">
+      <button type="button" class="bkw-topnav__search" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search studies">
+        <i data-lucide="search"></i><span>Search</span>
+      </button>
+      <div class="bkw-scroll-readout" aria-hidden="true">
+        <span class="bkw-scroll-readout__label">READ</span>
+        <span class="bkw-scroll-readout__pct" data-bkw-pct>00%</span>
+      </div>
+      <button type="button" class="bkw-theme-toggle" aria-label="Toggle Paper / Ink theme" title="Paper / Ink Mode">
+        <span class="bkw-theme-toggle__sun"><i data-lucide="sun"></i></span>
+        <span class="bkw-theme-toggle__moon"><i data-lucide="moon"></i></span>
+      </button>
+      <button type="button" class="bkw-topnav__menu-btn" data-bkw-menu-toggle aria-expanded="false" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+  <nav class="bkw-topnav__drawer" data-bkw-drawer aria-label="Mobile navigation" hidden>
+    <a href="/">Home</a>
+    <a href="/#bkw-vol-doctrines"><span>01</span> Doctrine</a>
+    <a href="/#bkw-vol-applications"><span>02</span> Christian Applications</a>
+    <a href="/#bkw-vol-kjv"><span>03</span> The King James Bible</a>
+    <a href="/#bkw-vol-religions"><span>04</span> World Religions</a>
+  </nav>
+</header>
 <button type="button" class="bkw-top bkw-mag" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
 <div class="bkw-cursor" aria-hidden="true"><span class="bkw-cursor__dot"></span><span class="bkw-cursor__ring"></span></div>
 
@@ -33,6 +65,30 @@
       try { localStorage.setItem("bkw-theme", next); } catch (e) {}
       setTimeout(function () { root.classList.remove("bkw-theme-anim"); }, 450);
     });
+
+    /* Mobile topbar menu drawer */
+    var menuBtn = document.querySelector("[data-bkw-menu-toggle]");
+    var drawer = document.querySelector("[data-bkw-drawer]");
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener("click", function () {
+        var open = drawer.hidden;
+        drawer.hidden = !open;
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          drawer.hidden = true;
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    /* Highlight Home link when on home page */
+    if (location.pathname === "/" || location.pathname === "/index.html") {
+      document.querySelectorAll('.bkw-topnav__links a[href="/"]').forEach(function (a) {
+        a.classList.add("is-current");
+      });
+    }
 
     /* Reading progress rail + live percentage readout + back-to-top */
     var bar = document.querySelector(".bkw-progress span");

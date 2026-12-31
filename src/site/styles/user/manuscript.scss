@@ -2330,11 +2330,14 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 }
 
 .bkw-chat__launcher {
-  display: inline-flex;
-  align-items: stretch;
+  display: inline-flex !important;
+  align-items: center !important;
   gap: 0;
+  height: 48px !important;
+  min-height: 48px !important;
   padding: 0 !important;
   border-radius: 0 !important;
+  overflow: hidden;
   background: var(--bkw-paper) !important;
   color: var(--bkw-ink) !important;
   border: 1.5px solid var(--bkw-ink) !important;
@@ -2361,7 +2364,8 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 
 .bkw-chat__emblem {
   width: 46px;
-  height: 46px;
+  height: 100%;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2382,8 +2386,8 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 0 14px 0 12px;
-  line-height: 1.1;
+  padding: 4px 15px 4px 12px;
+  line-height: 1.15;
 }
 
 .bkw-chat__launcher-kicker {

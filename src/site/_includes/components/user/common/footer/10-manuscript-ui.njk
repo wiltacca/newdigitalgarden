@@ -1,23 +1,50 @@
-{#- Sticky editorial top navigation bar, progress rail, back-to-top, bespoke cursor, magnetic buttons & reveals. -#}
+{#- Sticky editorial top navigation bar with Home button + 4-pillar dropdown menus, progress rail, back-to-top & micro-interactions. -#}
+{%- set navDoctrines = collections.note | bkwFolder("Doctrines") -%}
+{%- set navApplications = collections.note | bkwFolder("Applications") -%}
+{%- set navKjv = collections.note | bkwFolder("KJV Bible") -%}
+{%- set navReligions = collections.note | bkwFolder("Religions") -%}
+
+{%- macro navDropdown(num, label, href, items, cols) -%}
+<div class="bkw-topnav__item">
+  <a class="bkw-topnav__trigger" href="{{ href }}">
+    <span class="bkw-topnav__num">{{ num }}</span>{{ label }}<i data-lucide="chevron-down"></i>
+  </a>
+  <div class="bkw-topnav__panel {% if cols == 2 %}bkw-topnav__panel--wide{% endif %}" role="menu" aria-label="{{ label }} studies">
+    <div class="bkw-topnav__panel-head">
+      <span>VOL. {{ num }} · {{ label }}</span>
+      <a href="{{ href }}">VIEW SECTION ↗</a>
+    </div>
+    <ul class="bkw-topnav__panel-list">
+      {%- for item in items %}
+      <li><a href="{{ item.url }}" role="menuitem">{{ item.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+{%- endmacro -%}
+
 <div class="bkw-progress" aria-hidden="true"><span></span></div>
 <header class="bkw-topnav" role="banner">
   <div class="bkw-topnav__inner">
-    <a class="bkw-topnav__brand" href="/">
-      <span class="bkw-topnav__dot" aria-hidden="true"></span>
-      <span class="bkw-topnav__name">Bible <em>Knowledge</em> Web</span>
-    </a>
+    <div class="bkw-topnav__left">
+      <a class="bkw-topnav__home-btn" href="/" aria-label="Return to Home page">
+        <i data-lucide="home"></i><span>HOME</span>
+      </a>
+      <a class="bkw-topnav__brand" href="/">
+        <span class="bkw-topnav__name">Bible <em>Knowledge</em> Web</span>
+      </a>
+    </div>
 
     <nav class="bkw-topnav__links" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/#bkw-vol-doctrines"><span>01</span> Doctrine</a>
-      <a href="/#bkw-vol-applications"><span>02</span> Applications</a>
-      <a href="/#bkw-vol-kjv"><span>03</span> KJV Bible</a>
-      <a href="/#bkw-vol-religions"><span>04</span> Religions</a>
+      {{ navDropdown("01", "Doctrine", "/#bkw-vol-doctrines", navDoctrines, 2) }}
+      {{ navDropdown("02", "Christian Applications", "/#bkw-vol-applications", navApplications, 2) }}
+      {{ navDropdown("03", "The King James Bible", "/#bkw-vol-kjv", navKjv, 1) }}
+      {{ navDropdown("04", "World Religions", "/#bkw-vol-religions", navReligions, 1) }}
     </nav>
 
     <div class="bkw-topnav__utils">
       <button type="button" class="bkw-topnav__search" onclick="typeof toggleSearch === 'function' && toggleSearch()" aria-label="Search studies">
-        <i data-lucide="search"></i><span>Search</span>
+        <i data-lucide="search"></i>
       </button>
       <div class="bkw-scroll-readout" aria-hidden="true">
         <span class="bkw-scroll-readout__label">READ</span>
@@ -33,11 +60,23 @@
     </div>
   </div>
   <nav class="bkw-topnav__drawer" data-bkw-drawer aria-label="Mobile navigation" hidden>
-    <a href="/">Home</a>
-    <a href="/#bkw-vol-doctrines"><span>01</span> Doctrine</a>
-    <a href="/#bkw-vol-applications"><span>02</span> Christian Applications</a>
-    <a href="/#bkw-vol-kjv"><span>03</span> The King James Bible</a>
-    <a href="/#bkw-vol-religions"><span>04</span> World Religions</a>
+    <a class="bkw-topnav__drawer-home" href="/"><i data-lucide="home"></i> Home</a>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>01</span> Doctrine ({{ navDoctrines.length }})</summary>
+      <ul>{% for item in navDoctrines %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>02</span> Christian Applications ({{ navApplications.length }})</summary>
+      <ul>{% for item in navApplications %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>03</span> The King James Bible ({{ navKjv.length }})</summary>
+      <ul>{% for item in navKjv %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
+    <details class="bkw-topnav__drawer-group">
+      <summary><span>04</span> World Religions ({{ navReligions.length }})</summary>
+      <ul>{% for item in navReligions %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+    </details>
   </nav>
 </header>
 <button type="button" class="bkw-top bkw-mag" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>

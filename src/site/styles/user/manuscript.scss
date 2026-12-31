@@ -1480,39 +1480,54 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
   padding: 0.8rem 0.95rem;
 }
 
-/* Masthead Right Column: Interactive Index Stack + Daily Scripture */
+/* Masthead Right Column: Full-Height 4-Pillar Interactive Index Stack */
 .bkw-masthead__aside {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .bkw-index-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  height: 100%;
 }
 
 .bkw-index-row {
   display: grid;
-  grid-template-columns: 32px 1fr auto;
+  grid-template-columns: 34px 1fr auto;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.85rem 1.25rem;
+  padding: 1.05rem 1.35rem;
   border-bottom: 1px solid var(--bkw-rule);
   text-decoration: none !important;
   color: var(--bkw-ink) !important;
   transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.22s ease;
 
+  &:last-child {
+    border-bottom: none;
+  }
+
   &:hover {
     background: var(--bkw-ink);
     color: var(--bkw-paper) !important;
-    padding-left: 1.6rem;
+    padding-left: 1.65rem;
 
     .bkw-index-row__num,
     .bkw-index-row__count {
       color: var(--bkw-accent);
     }
+
+    .bkw-index-row__sub {
+      color: color-mix(in srgb, var(--bkw-paper) 70%, transparent);
+    }
   }
+}
+
+.bkw-index-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
 }
 
 .bkw-index-row__num {
@@ -1524,8 +1539,17 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 
 .bkw-index-row__name {
   font-family: var(--bkw-font-display);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 500;
+  line-height: 1.2;
+}
+
+.bkw-index-row__sub {
+  font-family: var(--bkw-font-body);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--bkw-ink-muted);
+  transition: color 0.18s ease;
 }
 
 .bkw-index-row__count {

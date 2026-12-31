@@ -7,21 +7,6 @@
 {%- set total = collections.note | bkwCount -%}
 
 <section class="bkw-masthead" aria-labelledby="bkw-hero-title">
-  <div class="bkw-masthead__bar">
-    <span>ARCHIVE № 01—{{ total }}</span>
-    <span class="bkw-masthead__sep" aria-hidden="true">/</span>
-    <nav class="bkw-masthead__bar-links" aria-label="Volumes">
-      <a href="#bkw-vol-doctrines">Doctrine</a>
-      <span aria-hidden="true">·</span>
-      <a href="#bkw-vol-applications">Christian Applications</a>
-      <span aria-hidden="true">·</span>
-      <a href="#bkw-vol-kjv">The King James Bible</a>
-      <span aria-hidden="true">·</span>
-      <a href="#bkw-vol-religions">World Religions</a>
-    </nav>
-    <span class="bkw-masthead__edition">EDITION {{ meta.buildDate.getFullYear() }}</span>
-  </div>
-
   <div class="bkw-masthead__grid">
     <div class="bkw-masthead__main">
       <h1 id="bkw-hero-title" class="bkw-masthead__title">
@@ -42,31 +27,37 @@
       <div class="bkw-index-stack" aria-label="Four Pillars Overview">
         <a class="bkw-index-row" href="#bkw-vol-doctrines">
           <span class="bkw-index-row__num">01</span>
-          <span class="bkw-index-row__name">Doctrine</span>
+          <span class="bkw-index-row__info">
+            <span class="bkw-index-row__name">Doctrine</span>
+            <span class="bkw-index-row__sub">Salvation, grace &amp; church polity</span>
+          </span>
           <span class="bkw-index-row__count">{{ doctrines.length }}</span>
         </a>
         <a class="bkw-index-row" href="#bkw-vol-applications">
           <span class="bkw-index-row__num">02</span>
-          <span class="bkw-index-row__name">Christian Applications</span>
+          <span class="bkw-index-row__info">
+            <span class="bkw-index-row__name">Christian Applications</span>
+            <span class="bkw-index-row__sub">Parables, faith &amp; daily living</span>
+          </span>
           <span class="bkw-index-row__count">{{ applications.length }}</span>
         </a>
         <a class="bkw-index-row" href="#bkw-vol-kjv">
           <span class="bkw-index-row__num">03</span>
-          <span class="bkw-index-row__name">The King James Bible</span>
+          <span class="bkw-index-row__info">
+            <span class="bkw-index-row__name">The King James Bible</span>
+            <span class="bkw-index-row__sub">1611 history, texts &amp; language</span>
+          </span>
           <span class="bkw-index-row__count">{{ kjv.length }}</span>
         </a>
         <a class="bkw-index-row" href="#bkw-vol-religions">
           <span class="bkw-index-row__num">04</span>
-          <span class="bkw-index-row__name">World Religions</span>
+          <span class="bkw-index-row__info">
+            <span class="bkw-index-row__name">World Religions</span>
+            <span class="bkw-index-row__sub">Comparative faith &amp; discernment</span>
+          </span>
           <span class="bkw-index-row__count">{{ religions.length }}</span>
         </a>
       </div>
-
-      <figure class="bkw-verse" data-bkw-verse>
-        <figcaption class="bkw-verse__label">DAILY SCRIPTURE</figcaption>
-        <blockquote class="bkw-verse__text">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
-        <p class="bkw-verse__ref">PSALM 119:105</p>
-      </figure>
     </aside>
   </div>
 </section>

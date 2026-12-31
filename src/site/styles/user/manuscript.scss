@@ -564,75 +564,227 @@ body.no-filetree .content {
 }
 
 /* ==========================================================================
-   Right Sidebar (Graph, TOC, Backlinks — Architectural Hairline Boxes)
+   Right Sidebar (Editorial Folio Index Rail: TOC & Cross-References)
    ========================================================================== */
 .sidebar {
-  .graph {
-    background: var(--bkw-paper);
-    border: 1px solid var(--bkw-rule);
-    border-radius: 0;
-    padding: 4px;
+  .sidebar-container {
+    padding: 0 0 110px !important;
   }
 
   .toc {
-    background: transparent;
+    background: var(--bkw-paper-lift);
+    border: 1px solid var(--bkw-rule);
     border-top: 2px solid var(--bkw-ink);
-    padding: 12px 0 0;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .toc-title-container {
+    border: none !important;
+    margin: 0 0 0.75rem !important;
+    padding: 0 0 0.65rem !important;
+    border-bottom: 1px solid var(--bkw-rule) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    &::before {
+      content: "ON THIS FOLIO";
+      font-family: var(--bkw-font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--bkw-accent);
+    }
   }
 
   .toc-title {
-    font-family: var(--bkw-font-mono);
-    font-size: 0.68rem !important;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--bkw-font-display) !important;
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+    font-style: italic;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
     color: var(--bkw-ink) !important;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--bkw-rule);
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
-  .toc-container a {
-    color: var(--bkw-ink-muted) !important;
-    font-size: 0.84rem;
-    line-height: 1.42;
-    text-decoration: none;
-    display: block;
-    padding: 3px 0 3px 9px;
-    border-left: 1.5px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  .toc-container {
+    max-height: 54vh;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bkw-rule-strong) transparent;
 
-    &:hover {
-      color: var(--bkw-ink) !important;
-      transform: translate3d(3px, 0, 0);
+    &::-webkit-scrollbar {
+      width: 3px;
     }
 
-    &.toc-active {
-      color: var(--bkw-accent) !important;
-      border-left-color: var(--bkw-accent);
-      font-weight: 600;
+    &::-webkit-scrollbar-track {
+      background: transparent;
     }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--bkw-rule);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: var(--bkw-accent);
+    }
+
+    ol, ul {
+      border-left: none !important;
+    }
+
+    li {
+      margin: 0 !important;
+    }
+
+    a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      color: var(--bkw-ink-muted) !important;
+      font-family: var(--bkw-font-body);
+      font-size: 0.82rem;
+      line-height: 1.42;
+      text-decoration: none !important;
+      padding: 5px 6px 5px 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.18s ease;
+
+      &:hover {
+        color: var(--bkw-ink) !important;
+        background: var(--bkw-paper-alt);
+        transform: translate3d(3px, 0, 0);
+      }
+
+      &.toc-active {
+        color: var(--bkw-ink) !important;
+        background: var(--bkw-paper-alt);
+        border-left-color: var(--bkw-accent);
+        font-weight: 600;
+
+        .bkw-toc-num {
+          color: var(--bkw-accent);
+        }
+      }
+    }
+
+    /* Nested sub-headings */
+    ol ol,
+    ul ul {
+      margin-left: 10px !important;
+      padding-left: 8px !important;
+      border-left: 1px solid var(--bkw-rule) !important;
+
+      a {
+        font-size: 0.78rem;
+        color: var(--bkw-ink-faint) !important;
+        padding: 3.5px 6px;
+        border-left: none;
+
+        &:hover,
+        &.toc-active {
+          color: var(--bkw-accent) !important;
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  .bkw-toc-num {
+    font-family: var(--bkw-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--bkw-ink-faint);
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
   }
 
   .backlinks {
-    border-top: 1px solid var(--bkw-rule);
-    padding: 12px 0 0;
-    margin-top: 16px;
+    background: var(--bkw-paper-lift);
+    border: 1px solid var(--bkw-rule);
+    border-top: 2px solid var(--bkw-ink);
+    padding: 0.95rem 1.1rem 1rem !important;
+    margin-top: 14px !important;
   }
 
   .backlink-title {
     font-family: var(--bkw-font-mono);
-    font-size: 0.68rem !important;
-    letter-spacing: 0.14em;
+    font-size: 0.62rem !important;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--bkw-ink) !important;
-    margin-bottom: 8px;
+    color: var(--bkw-accent) !important;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bkw-rule);
   }
 
-  .backlink-card a {
-    color: var(--bkw-ink-muted);
-    font-size: 0.84rem;
-    &:hover { color: var(--bkw-accent); }
+  .backlink-list {
+    margin: 0;
+    padding: 0;
   }
+
+  .backlink-card {
+    padding: 0 !important;
+    border-bottom: 1px solid var(--bkw-rule);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    i, svg {
+      display: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 4px;
+      font-family: var(--bkw-font-body);
+      font-size: 0.82rem;
+      color: var(--bkw-ink-muted);
+      text-decoration: none !important;
+      transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.18s ease;
+
+      &::after {
+        content: "↗";
+        font-family: var(--bkw-font-mono);
+        font-size: 0.7rem;
+        color: var(--bkw-accent);
+        opacity: 0;
+        transition: opacity 0.16s ease;
+      }
+
+      &:hover {
+        background: var(--bkw-ink);
+        color: var(--bkw-paper);
+        padding-left: 8px;
+
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .no-backlinks-message {
+    font-family: var(--bkw-font-display);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--bkw-ink-faint);
+    margin: 0.2rem 0 0;
+  }
+}
+
+/* Hide empty backlinks box on Home page so the sidebar stays ultra-clean */
+body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
+  display: none;
 }
 
 /* Search Modal */

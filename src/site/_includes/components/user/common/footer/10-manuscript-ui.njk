@@ -104,6 +104,23 @@
       }
     }
 
+    /* Editorial TOC polish: strip clashing emojis from TOC labels & add monospace indices */
+    var tocNav = document.querySelector(".sidebar .toc-container");
+    if (tocNav) {
+      var emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0E}\u{FE0F}\u{200D}]/gu;
+      tocNav.querySelectorAll("a").forEach(function (a) {
+        var cleaned = a.textContent.replace(emojiRe, "").replace(/\s+/g, " ").trim();
+        if (cleaned) a.textContent = cleaned;
+      });
+      var topItems = tocNav.querySelectorAll(":scope > nav > ol > li > a, :scope > ol > li > a");
+      topItems.forEach(function (a, i) {
+        var idx = document.createElement("span");
+        idx.className = "bkw-toc-num";
+        idx.textContent = String(i + 1).padStart(2, "0");
+        a.prepend(idx);
+      });
+    }
+
     var main = document.querySelector("main.content");
     if (!main) return;
 

@@ -9,7 +9,7 @@ function userMarkdownSetup(md) {
  * ------------------------------------------------------------------ */
 
 const LIBRARY = {
-  Doctrines: { numeral: "I", label: "Sound Doctrine" },
+  Doctrines: { numeral: "I", label: "Doctrine" },
   Applications: { numeral: "II", label: "Christian Applications" },
   "KJV Bible": { numeral: "III", label: "The King James Bible" },
   Religions: { numeral: "IV", label: "World Religions" },

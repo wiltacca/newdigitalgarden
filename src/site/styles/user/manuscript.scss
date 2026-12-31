@@ -712,67 +712,192 @@ body.theme-dark {
     color: var(--bkw-accent) !important;
   }
 
-  /* Editorial Contact Form */
-  form[name="contact"] {
-    background: var(--bkw-paper-alt);
+  /* Asymmetric Editorial Contact Correspondence Block */
+  .bkw-contact {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    border: 1px solid var(--bkw-ink);
     border-top: 2px solid var(--bkw-ink);
-    border-bottom: 1px solid var(--bkw-rule);
-    padding: 1.6rem 1.8rem;
-    margin: 1.6rem 0 2.2rem;
+    background: var(--bkw-paper-lift);
+    margin: 1.5rem 0 2.4rem;
+  }
+
+  .bkw-contact__info {
+    padding: 1.8rem 1.65rem;
+    border-right: 1px solid var(--bkw-rule);
+    background: var(--bkw-paper-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .bkw-contact__kicker {
+    font-family: var(--bkw-font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--bkw-accent);
+    margin: 0 0 0.55rem !important;
+  }
+
+  .bkw-contact__heading {
+    font-family: var(--bkw-font-display) !important;
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+    margin: 0 0 0.75rem !important;
+    padding: 0 !important;
+    border: none !important;
+
+    em {
+      font-style: italic;
+      color: var(--bkw-accent);
+    }
+  }
+
+  .bkw-contact__lede {
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--bkw-ink-muted);
+    margin: 0 0 1.4rem !important;
+  }
+
+  .bkw-contact__meta {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bkw-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    dt {
+      font-family: var(--bkw-font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--bkw-ink-faint);
+      margin-bottom: 0.2rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--bkw-ink);
+
+      a {
+        color: var(--bkw-accent);
+        font-family: var(--bkw-font-mono);
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .bkw-contact__form {
+    padding: 1.8rem 1.85rem;
+    margin: 0;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .bkw-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .bkw-contact__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+
+  .bkw-field {
+    display: flex;
+    flex-direction: column;
 
     label {
       display: block;
       font-family: var(--bkw-font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--bkw-ink-muted);
+      margin-bottom: 0.35rem;
     }
 
     input[type="text"],
     input[type="email"],
+    select,
     textarea {
       display: block;
       width: 100%;
       box-sizing: border-box;
-      margin-top: 0.45rem;
-      padding: 0.7rem 0.85rem;
+      padding: 0.68rem 0.85rem;
       font-family: var(--bkw-font-body);
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       color: var(--bkw-ink);
       background: var(--bkw-paper);
       border: 1px solid var(--bkw-rule);
       border-radius: 0;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
 
       &:focus {
         border-color: var(--bkw-accent);
+        background: var(--bkw-paper-lift);
       }
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 118px;
       resize: vertical;
     }
+  }
 
-    button[type="submit"] {
-      font-family: var(--bkw-font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.8rem 1.6rem;
-      border-radius: 0;
-      background: var(--bkw-ink);
-      color: var(--bkw-paper);
-      border: 1px solid var(--bkw-ink);
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+  .bkw-contact__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
 
-      &:hover {
-        background: var(--bkw-accent);
-        border-color: var(--bkw-accent);
-      }
+  .bkw-contact__status {
+    margin: 0 !important;
+    font-family: var(--bkw-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--bkw-ink-muted);
+
+    &.is-ok {
+      color: var(--bkw-ink);
+      font-weight: 600;
+    }
+
+    &.is-err {
+      color: var(--bkw-accent);
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .bkw-contact {
+      grid-template-columns: 1fr;
+    }
+
+    .bkw-contact__info {
+      border-right: none;
+      border-bottom: 1px solid var(--bkw-rule);
+    }
+
+    .bkw-contact__row {
+      grid-template-columns: 1fr;
     }
   }
 }

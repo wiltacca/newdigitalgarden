@@ -1,17 +1,18 @@
 {#- Tactile Paper & Ink AI Study Assistant (site-wide, grounded in /searchIndex.json + open knowledge via /api/chat). -#}
 <div class="bkw-chat" data-bkw-chat>
-  <button type="button" class="bkw-chat__launcher bkw-mag" data-bkw-chat-toggle aria-expanded="false" aria-controls="bkw-chat-panel" aria-label="Open BKW AI Study Assistant">
-    <span class="bkw-chat__emblem" aria-hidden="true">
-      <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
-        <path class="bkw-chat__star" d="M14 2.5L15.3 6.2L19 7.5L15.3 8.8L14 12.5L12.7 8.8L9 7.5L12.7 6.2Z" fill="currentColor"/>
-        <path d="M4.5 14.5C7.2 13.5 10.8 13.8 14 15.8C17.2 13.8 20.8 13.5 23.5 14.5V23.2C20.8 22.2 17.2 22.5 14 24.4C10.8 22.5 7.2 22.2 4.5 23.2V14.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M14 15.8V24.4" stroke="currentColor" stroke-width="1.4"/>
-      </svg>
-    </span>
-    <span class="bkw-chat__launcher-text">
-      <span class="bkw-chat__launcher-kicker">STUDY AI</span>
-      <span class="bkw-chat__launcher-title">Ask <em>BKW</em></span>
-    </span>
+  <button type="button" class="bkw-chat__launcher bkw-mag" data-bkw-chat-toggle aria-expanded="false" aria-controls="bkw-chat-panel" aria-label="Open BKW AI Study Assistant" title="Ask BKW AI">
+    <svg class="bkw-chat__robot" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+      <line x1="16" y1="6.5" x2="16" y2="10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+      <rect class="bkw-chat__antenna" x="14.2" y="3.5" width="3.6" height="3.6" fill="currentColor"/>
+      <rect x="6" y="10.5" width="20" height="15.5" stroke="currentColor" stroke-width="1.7"/>
+      <line x1="3.5" y1="15.5" x2="6" y2="15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="3.5" y1="20.5" x2="6" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="26" y1="15.5" x2="28.5" y2="15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <line x1="26" y1="20.5" x2="28.5" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+      <rect class="bkw-chat__eye" x="10.5" y="15" width="3.2" height="3.2" fill="currentColor"/>
+      <rect class="bkw-chat__eye" x="18.3" y="15" width="3.2" height="3.2" fill="currentColor"/>
+      <line x1="11.5" y1="22" x2="20.5" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </svg>
   </button>
 
   <section id="bkw-chat-panel" class="bkw-chat__panel" data-bkw-chat-panel role="dialog" aria-label="BKW AI Study Assistant" hidden>

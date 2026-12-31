@@ -30,7 +30,8 @@ Guidelines:
 - Keep responses well-structured, concise, respectful, and easy to read (short paragraphs or bullet points). When quoting Scripture, prefer the King James Version (KJV).`;
 
 export default async (req: Request, _context: Context) => {
-  if (!Netlify.env.get("GEMINI_API_KEY") && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
+  const apiKey = Netlify.env.get("GEMINI_API_KEY") || Netlify.env.get("KEY");
+  if (!apiKey && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
     return Response.json(
       { error: "GEMINI_API_KEY is not configured yet in Netlify Environment Variables." },
       { status: 503 }
@@ -70,7 +71,7 @@ export default async (req: Request, _context: Context) => {
   }
 
   try {
-    const genAI = new GoogleGenAI({});
+    const genAI = apiKey ? new GoogleGenAI({ apiKey }) : new GoogleGenAI({});
     const model = Netlify.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
     const stream = await genAI.models.generateContentStream({
       model,

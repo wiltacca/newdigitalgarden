@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
-import OpenAI from "openai";
+import { GoogleGenAI } from "@google/genai";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -30,9 +30,9 @@ Guidelines:
 - Keep responses well-structured, concise, respectful, and easy to read (short paragraphs or bullet points). When quoting Scripture, prefer the King James Version (KJV).`;
 
 export default async (req: Request, _context: Context) => {
-  if (!Netlify.env.get("OPENAI_BASE_URL") && !Netlify.env.get("OPENAI_API_KEY")) {
+  if (!Netlify.env.get("GEMINI_API_KEY") && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
     return Response.json(
-      { error: "AI Gateway is not active yet. Deploy to production on Netlify to activate it." },
+      { error: "GEMINI_API_KEY is not configured yet in Netlify Environment Variables." },
       { status: 503 }
     );
   }
@@ -42,15 +42,15 @@ export default async (req: Request, _context: Context) => {
     return Response.json({ error: "Please provide at least one message." }, { status: 400 });
   }
 
-  const trimmedMessages = body.messages
+  const contents = body.messages
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .slice(-10)
     .map((m) => ({
-      role: m.role,
-      content: m.content.slice(0, 2000),
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content.slice(0, 2000) }],
     }));
 
-  if (trimmedMessages.length === 0) {
+  if (contents.length === 0) {
     return Response.json({ error: "No valid messages provided." }, { status: 400 });
   }
 
@@ -70,16 +70,16 @@ export default async (req: Request, _context: Context) => {
   }
 
   try {
-    const client = new OpenAI();
-    const stream = await client.chat.completions.create({
-      model: "gpt-4o-mini",
-      stream: true,
-      max_tokens: 900,
-      temperature: 0.5,
-      messages: [
-        { role: "system", content: systemContent },
-        ...trimmedMessages,
-      ],
+    const genAI = new GoogleGenAI({});
+    const model = Netlify.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+    const stream = await genAI.models.generateContentStream({
+      model,
+      contents,
+      config: {
+        systemInstruction: systemContent,
+        maxOutputTokens: 900,
+        temperature: 0.5,
+      },
     });
 
     const encoder = new TextEncoder();
@@ -87,14 +87,14 @@ export default async (req: Request, _context: Context) => {
       async start(controller) {
         try {
           for await (const chunk of stream) {
-            const delta = chunk.choices[0]?.delta?.content;
+            const delta = chunk.text;
             if (delta) {
               controller.enqueue(encoder.encode(`data: ${JSON.stringify({ delta })}\n\n`));
             }
           }
           controller.enqueue(encoder.encode("data: [DONE]\n\n"));
           controller.close();
-        } catch (err) {
+        } catch {
           controller.enqueue(
             encoder.encode(`data: ${JSON.stringify({ error: "Stream interrupted." })}\n\n`)
           );
@@ -111,7 +111,7 @@ export default async (req: Request, _context: Context) => {
       },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to reach AI service.";
+    const message = err instanceof Error ? err.message : "Failed to reach Gemini AI service.";
     return Response.json({ error: message }, { status: 500 });
   }
 };

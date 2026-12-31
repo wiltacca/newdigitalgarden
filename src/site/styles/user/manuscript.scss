@@ -569,13 +569,26 @@ body.no-filetree .content {
 .sidebar {
   .sidebar-container {
     padding: 0 0 110px !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
-  .toc {
+  .sidebar-container > .toc {
     background: var(--bkw-paper-lift);
     border: 1px solid var(--bkw-rule);
     border-top: 2px solid var(--bkw-ink);
     padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .toc-container nav.toc {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .toc-title-container {
@@ -611,26 +624,17 @@ body.no-filetree .content {
   }
 
   .toc-container {
-    max-height: 54vh;
+    max-height: 56vh;
     overflow-y: auto;
-    padding-right: 6px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--bkw-rule-strong) transparent;
+    padding-right: 0;
+    padding-bottom: 18px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 
     &::-webkit-scrollbar {
-      width: 3px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: var(--bkw-rule);
-    }
-
-    &::-webkit-scrollbar-thumb:hover {
-      background: var(--bkw-accent);
+      display: none;
     }
 
     ol, ul {
@@ -731,19 +735,21 @@ body.no-filetree .content {
   .backlink-card {
     padding: 0 !important;
     border-bottom: 1px solid var(--bkw-rule);
+    justify-content: flex-start !important;
 
     &:last-child {
       border-bottom: none;
     }
 
     i, svg {
-      display: none;
+      display: none !important;
     }
 
     a {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      text-align: left !important;
       width: 100%;
       padding: 6px 4px;
       font-family: var(--bkw-font-body);
@@ -751,6 +757,10 @@ body.no-filetree .content {
       color: var(--bkw-ink-muted);
       text-decoration: none !important;
       transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.18s ease;
+
+      &::before {
+        display: none !important;
+      }
 
       &::after {
         content: "↗";

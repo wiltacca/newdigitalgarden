@@ -156,70 +156,27 @@ Let go to explore [[Contents/KJV Bible/Read & Understand KJV Bible English\|how 
 
 [![Pasted image 20250414161919.png\|140](/img/user/Attachments/Pasted%20image%2020250414161919.png)](https://kjbrc.org/) [![Pasted image 20250415022549.png\|120](/img/user/Attachments/Pasted%20image%2020250415022549.png)](https://textusreceptusbibles.com/)[![Pasted image 20250414161752.png\|65](/img/user/Attachments/Pasted%20image%2020250414161752.png)](https://www.kingjamesbibleonline.org/)[![BibleVersions.jpg\|70](/img/user/Attachments/BibleVersions.jpg)](https://kjvcompare.com/mark-5-13)
 
-# Contact Us
+# ✉️ Contact Us
 
-<section class="bkw-contact" aria-label="Contact Bible Knowledge Web">
-  <div class="bkw-contact__info">
-    <p class="bkw-contact__kicker">CORRESPONDENCE</p>
-    <h2 class="bkw-contact__heading">Send a <em>Message</em></h2>
-    <p class="bkw-contact__lede">Have a question on biblical doctrine, Christian living, the King James Scriptures, or comparative religion? Write directly using the form and your note will be delivered to our inbox.</p>
-    <dl class="bkw-contact__meta">
-      <div><dt>RESPONSE</dt><dd>Every inquiry is read personally and answered by email.</dd></div>
-      <div><dt>TOPICS WELCOME</dt><dd>Doctrine · Christian Applications · KJV Bible · World Religions</dd></div>
-    </dl>
-  </div>
-  <form class="bkw-contact__form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-bkw-contact-form>
-    <input type="hidden" name="form-name" value="contact" />
-    <input type="hidden" name="subject" value="New message from Bible Knowledge Web (%{submissionId})" />
-    <p class="bkw-hp" aria-hidden="true"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-    <div class="bkw-contact__row">
-      <div class="bkw-field"><label for="bkw-contact-name">Your Name</label><input id="bkw-contact-name" type="text" name="name" placeholder="Full name" required autocomplete="name" /></div>
-      <div class="bkw-field"><label for="bkw-contact-email">Your Email</label><input id="bkw-contact-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></div>
-    </div>
-    <div class="bkw-field"><label for="bkw-contact-topic">Topic</label><select id="bkw-contact-topic" name="topic"><option value="General Inquiry">General Inquiry</option><option value="Doctrine">Doctrine</option><option value="Christian Applications">Christian Applications</option><option value="The King James Bible">The King James Bible</option><option value="World Religions">World Religions</option></select></div>
-    <div class="bkw-field"><label for="bkw-contact-message">Message</label><textarea id="bkw-contact-message" name="message" rows="5" placeholder="Write your question or message..." required></textarea></div>
-    <div class="bkw-contact__foot"><button type="submit" class="bkw-btn bkw-btn--solid bkw-mag"><span>Send Message</span> <i data-lucide="arrow-up-right"></i></button><p class="bkw-contact__status" data-bkw-contact-status role="status" aria-live="polite"></p></div>
-  </form>
-</section>
-
-<script>
-  (function () {
-    var form = document.querySelector("[data-bkw-contact-form]");
-    var status = document.querySelector("[data-bkw-contact-status]");
-    if (!form || !status) return;
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn) btn.disabled = true;
-      status.className = "bkw-contact__status";
-      status.textContent = "Sending message...";
-      var body = new URLSearchParams(new FormData(form)).toString();
-      fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          form.reset();
-          status.className = "bkw-contact__status is-ok";
-          status.textContent = "Message received — thank you for writing.";
-        })
-        .catch(function () {
-          status.className = "bkw-contact__status is-err";
-          status.textContent = "Could not send right now. Please try again in a moment.";
-        })
-        .finally(function () {
-          if (btn) btn.disabled = false;
-        });
-    });
-  })();
-</script>
+<form name="contact" method="POST" data-netlify="true">
+  <p>
+    <label>Your Name: <input type="text" name="name" /></label>
+  </p>
+  <p>
+    <label>Your Email: <input type="email" name="email" /></label>
+  </p>
+  <p>
+    <label>Message: <textarea name="message"></textarea></label>
+  </p>
+  <p>
+    <button type="submit">Send</button>
+  </p>
+</form>
 
 **_Copyright © 2027 Bible Knowledge Web. All rights reserved. Share this website click below._**
 
 <!-- AddToAny BEGIN -->
-<div class="a2a_kit a2a_kit_size_32 a2a_default_style" data-a2a-url="https://truechristianity.netlify.app/" data-a2a-title="Bible Knowledge Web">
+<div class="a2a_kit a2a_kit_size_32 a2a_default_style" data-a2a-url="https://bkw.netlify.app/" data-a2a-title="Bible Knowledge Web">
 <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
 <a class="a2a_button_whatsapp"></a>
 <a class="a2a_button_telegram"></a>
@@ -230,3 +187,6 @@ Let go to explore [[Contents/KJV Bible/Read & Understand KJV Bible English\|how 
 <!-- AddToAny END -->
 
 <script> var refTagger = { settings: { bibleVersion: 'KJV', tooltipStyle: 'dark' } }; (function(d, t) { var n=d.querySelector('[nonce]'); refTagger.settings.nonce = n && (n.nonce||n.getAttribute('nonce')); var g = d.createElement(t), s = d.getElementsByTagName(t)[0]; g.src = 'https://api.reftagger.com/v2/RefTagger.js'; g.nonce = refTagger.settings.nonce; s.parentNode.insertBefore(g, s); }(document, 'script')); </script>
+
+<script src='https://cdn.jotfor.ms/agent/embedjs/019d9a59b9dc7f74a0f2650c0afd7a209e2e/embed.js'>
+</script>

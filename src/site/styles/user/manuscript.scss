@@ -2725,3 +2725,137 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   Resources — 4 Custom Tactile Paper & Ink Emblem Cards
+   ========================================================================== */
+.bkw-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--bkw-ink);
+  border-left: 1px solid var(--bkw-ink);
+  margin: 1.5rem 0 2.6rem;
+}
+
+.bkw-resource-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.05rem;
+  padding: 1.25rem 1.3rem;
+  background: var(--bkw-paper);
+  border-right: 1px solid var(--bkw-ink);
+  border-bottom: 1px solid var(--bkw-ink);
+  text-decoration: none !important;
+  color: var(--bkw-ink) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  &::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  &:hover {
+    background: var(--bkw-paper-lift);
+
+    .bkw-resource-card__emblem {
+      background: var(--bkw-ink);
+      color: var(--bkw-paper);
+      border-color: var(--bkw-ink);
+      transform: translate3d(-2px, -2px, 0);
+      box-shadow: 3px 3px 0 var(--bkw-accent);
+    }
+
+    .bkw-resource-card__title {
+      color: var(--bkw-accent);
+    }
+
+    .bkw-resource-card__arrow {
+      color: var(--bkw-accent);
+      transform: translate3d(2px, -2px, 0);
+    }
+  }
+}
+
+.bkw-resource-card__emblem {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bkw-ink);
+  background: var(--bkw-paper-alt);
+  color: var(--bkw-ink);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.bkw-resource-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.bkw-resource-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--bkw-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.32rem;
+}
+
+.bkw-resource-card__num {
+  color: var(--bkw-accent);
+  font-weight: 700;
+}
+
+.bkw-resource-card__host {
+  color: var(--bkw-ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bkw-resource-card__arrow {
+  margin-left: auto;
+  color: var(--bkw-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.bkw-resource-card__title {
+  font-family: var(--bkw-font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--bkw-ink);
+  margin-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.bkw-resource-card__desc {
+  font-family: var(--bkw-font-body);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--bkw-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .bkw-resources {
+    grid-template-columns: 1fr;
+  }
+}

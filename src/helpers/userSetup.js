@@ -364,8 +364,12 @@ function userEleventySetup(eleventyConfig) {
     out = out.replace(/Copyright\s*(?:©|&copy;)\s*\d{4}\s*Bible Knowledge Web\.\s*All rights reserved\.\s*(Share this website click below\.)/gi, "$1");
     // 5b. Remove redundant "HOME: Bible Knowledge Web (BKW)" heading on Home page (Obsidian-publish proof)
     out = out.replace(/<h1[^>]*>\s*(?:⛪|&#9962;)?\s*HOME:\s*Bible Knowledge Web\s*\(BKW\)\s*<\/h1>/gi, "");
-    // 6. Upgrade Home hero banner & 3 manuscript/tree diagrams (Obsidian-publish proof)
+    // 6. Upgrade Home hero banner, KJV pronoun rule card & 3 manuscript/tree diagrams (Obsidian-publish proof)
     out = out.replace(/\/img\/user\/Attachments\/bible_knowledge_banner\.png/gi, "/img/bkw-hero-banner.jpg");
+    out = out.replace(
+      /<img([^>]*?)src="\/img\/user\/Attachments\/Pasted(?:%20|\s)image(?:%20|\s)20250421023843\.png"([^>]*?)>/gi,
+      '<img src="/img/kjv-pronoun-rule.png" alt="Remember the Rule: T words are Singular, Y words are Plural in the King James Bible" style="width:100%;max-width:680px;height:auto;">'
+    );
     out = out.replace(/\/img\/user\/Attachments\/Pasted(?:%20|\s)image(?:%20|\s)20250624181235\.png/gi, "/img/nt-manuscripts-3d.png");
     out = out.replace(
       /<img([^>]*?)src="\/img\/user\/Attachments\/Good(?:%20|\s)Fruit(?:%20|\s)Tree\.png"([^>]*?)>/gi,

@@ -20,7 +20,7 @@
   --bkw-rule-strong: color-mix(in srgb, var(--bkw-ink) 88%, var(--bkw-paper));
   --bkw-accent-wash: color-mix(in srgb, var(--bkw-accent) 9%, var(--bkw-paper));
 
-  --bkw-font-display: "Fraunces", Georgia, serif;
+  --bkw-font-display: "Newsreader", Georgia, serif;
   --bkw-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --bkw-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -1209,6 +1209,9 @@ body.no-filetree .content {
   }
 
   .backlinks {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
     background: var(--bkw-paper-lift);
     border: 1px solid var(--bkw-rule);
     border-top: 2px solid var(--bkw-ink);
@@ -1391,7 +1394,7 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 
 .bkw-masthead__title {
   font-family: var(--bkw-font-display) !important;
-  font-variation-settings: "opsz" 144, "SOFT" 40;
+  font-variation-settings: "opsz" 72;
   font-size: clamp(3rem, 5.6vw, 4.7rem) !important;
   font-weight: 400 !important;
   line-height: 0.96 !important;
@@ -1720,7 +1723,7 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 .bkw-banner__aside-num {
   order: 2;
   font-family: var(--bkw-font-display);
-  font-variation-settings: "opsz" 144, "SOFT" 20;
+  font-variation-settings: "opsz" 72;
   font-size: clamp(5.5rem, 11vw, 9.5rem);
   font-weight: 300;
   line-height: 0.85;

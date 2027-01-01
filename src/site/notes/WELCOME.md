@@ -3,7 +3,6 @@
 ---
 
 ![bible_knowledge_banner.png](/img/user/Attachments/bible_knowledge_banner.png)
-# ⛪ HOME: Bible Knowledge Web (BKW)
 
 Mastering KJV Bible's archaic language, grammatical rules: learn personal pronouns, verbs and terminology upholding God's fundamental, biblical doctrines.
 
@@ -216,7 +215,7 @@ Let go to explore [[Contents/KJV Bible/Read & Understand KJV Bible English\|how 
   })();
 </script>
 
-**_Copyright © 2027 Bible Knowledge Web. All rights reserved. Share this website click below._**
+**_Share this website click below._**
 
 <!-- AddToAny BEGIN -->
 <div class="a2a_kit a2a_kit_size_32 a2a_default_style" data-a2a-url="https://truechristianity.netlify.app/" data-a2a-title="Bible Knowledge Web">

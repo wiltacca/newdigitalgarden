@@ -111,6 +111,38 @@ function userEleventySetup(eleventyConfig) {
     return Math.max(1, Math.round(words / 220));
   });
 
+  // Fallback page title from filePathStem when frontmatter title is omitted.
+  eleventyConfig.addFilter("bkwStemTitle", (stem) => {
+    const parts = String(stem || "").split("/").filter(Boolean);
+    return parts[parts.length - 1] || "Bible Knowledge Web";
+  });
+
+  // Clean plain-text description for Open Graph / meta description tags.
+  eleventyConfig.addFilter("bkwExcerpt", (html, title, url) => {
+    const defaultDesc =
+      "An independent theological archive exploring biblical doctrine, Christian applications, the King James Scriptures, and world religions.";
+    if (!url || url === "/" || url === "/welcome/") {
+      return defaultDesc;
+    }
+    const plain = String(html || "")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!plain || plain.length < 30) {
+      return title ? `${title} — ${defaultDesc}` : defaultDesc;
+    }
+    const clipped = plain.length > 160 ? plain.slice(0, 157).replace(/\s+\S*$/, "") + "…" : plain;
+    return clipped.replace(/"/g, "'");
+  });
+
   // Protect redesigned Contact Us form and block legacy Jotform widget even when
   // WELCOME.md is republished from Obsidian.
   const BKW_CONTACT_HTML = `<section class="bkw-contact" aria-label="Contact Bible Knowledge Web">
@@ -304,8 +336,27 @@ function userEleventySetup(eleventyConfig) {
         BKW_CONTACT_HTML
       );
     }
-    // 4. Keep AddToAny share URL pointed at truechristianity.netlify.app
-    out = out.replace(/data-a2a-url="https?:\/\/bkw\.netlify\.app\/?"/gi, 'data-a2a-url="https://truechristianity.netlify.app/"');
+    // 4. Keep AddToAny share URL pointed at bkw.netlify.app
+    out = out.replace(/data-a2a-url="https?:\/\/truechristianity\.netlify\.app\/?"/gi, 'data-a2a-url="https://bkw.netlify.app/"');
+    // 5. Strip duplicate copyright line above Home share buttons (footer already has it)
+    out = out.replace(/Copyright\s*(?:©|&copy;)\s*\d{4}\s*Bible Knowledge Web\.\s*All rights reserved\.\s*(Share this website click below\.)/gi, "$1");
+    // 5b. Remove redundant "HOME: Bible Knowledge Web (BKW)" heading on Home page (Obsidian-publish proof)
+    out = out.replace(/<h1[^>]*>\s*(?:⛪|&#9962;)?\s*HOME:\s*Bible Knowledge Web\s*\(BKW\)\s*<\/h1>/gi, "");
+    // 6. Upgrade Home hero banner & 3 manuscript/tree diagrams (Obsidian-publish proof)
+    out = out.replace(/\/img\/user\/Attachments\/bible_knowledge_banner\.png/gi, "/img/bkw-hero-banner.jpg");
+    out = out.replace(/\/img\/user\/Attachments\/Pasted(?:%20|\s)image(?:%20|\s)20250624181235\.png/gi, "/img/nt-manuscripts-3d.png");
+    out = out.replace(
+      /<img([^>]*?)src="\/img\/user\/Attachments\/Good(?:%20|\s)Fruit(?:%20|\s)Tree\.png"([^>]*?)>/gi,
+      '<figure class="bkw-diagram-fig"><img$1src="/img/good-fruit-tree-3d.png"$2><figcaption class="bkw-diagram-quote">“... every good tree bringeth forth good fruit.”</figcaption></figure>'
+    );
+    out = out.replace(
+      /<img([^>]*?)src="\/img\/user\/Attachments\/Evil(?:%20|\s)Fruit(?:%20|\s)Tree\.png"([^>]*?)>/gi,
+      '<figure class="bkw-diagram-fig"><img$1src="/img/evil-fruit-tree-3d.png"$2><figcaption class="bkw-diagram-quote">“... a corrupt tree bringeth forth evil fruit.”</figcaption></figure>'
+    );
+    // 7. Give Home page a clean site title instead of "WELCOME"
+    if (/[\\/]index\.html$/i.test(outputPath) && !/[\\/]contents[\\/]/i.test(outputPath)) {
+      out = out.replace(/<title>\s*WELCOME\s*<\/title>/i, "<title>Bible Knowledge Web</title>");
+    }
     return out;
   });
 }

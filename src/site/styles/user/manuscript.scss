@@ -2120,9 +2120,95 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 
 .bkw-meta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   color: var(--bkw-ink-faint);
+}
+
+/* Editorial Read Aloud (Male Voice) Speaker Control */
+.bkw-tts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 0.35rem;
+}
+
+.bkw-tts__btn,
+.bkw-tts__sub {
+  appearance: none;
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--bkw-ink) !important;
+  background: var(--bkw-paper) !important;
+  color: var(--bkw-ink) !important;
+  font-family: var(--bkw-font-mono) !important;
+  font-size: 0.64rem !important;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 0 0.6rem !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    background: var(--bkw-ink) !important;
+    color: var(--bkw-paper) !important;
+  }
+}
+
+.bkw-tts__sub {
+  border-left: none !important;
+  padding: 0 0.5rem !important;
+
+  &[hidden] {
+    display: none !important;
+  }
+}
+
+.bkw-tts__icon--pause {
+  display: none;
+}
+
+.bkw-tts.is-playing {
+  .bkw-tts__btn {
+    background: var(--bkw-ink) !important;
+    color: var(--bkw-paper) !important;
+  }
+
+  .bkw-tts__icon--speaker {
+    display: none;
+  }
+
+  .bkw-tts__icon--pause {
+    display: inline-block;
+    color: var(--bkw-accent);
+  }
+}
+
+.bkw-tts.is-paused {
+  .bkw-tts__btn {
+    border-color: var(--bkw-accent) !important;
+    color: var(--bkw-accent) !important;
+  }
+}
+
+.bkw-tts__stop:hover {
+  background: var(--bkw-accent) !important;
+  border-color: var(--bkw-accent) !important;
+  color: var(--bkw-paper) !important;
+}
+
+.bkw-tts-speaking {
+  background: color-mix(in srgb, var(--bkw-accent) 9%, transparent);
+  box-shadow: -3px 0 0 var(--bkw-accent);
+  padding-left: 0.65rem;
+  transition: background-color 0.25s ease;
 }
 
 .bkw-rule-accent {
@@ -2881,5 +2967,46 @@ body:has(.bkw-masthead) .sidebar .backlinks:has(.no-backlinks-message) {
 @media (max-width: 720px) {
   .bkw-resources {
     grid-template-columns: 1fr;
+  }
+}
+
+.bkw-diagram-fig {
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.bkw-diagram-quote {
+  margin-top: 0.65rem;
+  font-family: var(--bkw-font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--bkw-ink);
+  text-align: left;
+}
+
+/* ==========================================================================
+   Remove default Digital Garden document/book icon on content pages
+   ========================================================================== */
+body.title-note-icon h1[data-note-icon]::before,
+body.links-note-icon a.internal-link[data-note-icon]::before,
+body.backlinks-note-icon .backlink-card[data-note-icon]::before,
+[data-note-icon]::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* ==========================================================================
+   Mobile & Tablet Only: Constrain YouTube Embeds Cleanly to Container Width
+   ========================================================================== */
+@media (max-width: 1024px) {
+  main.content iframe[src*="youtube.com"],
+  main.content iframe[src*="youtu.be"],
+  main.content iframe[src*="youtube-nocookie.com"] {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    margin: 1.25rem 0;
   }
 }

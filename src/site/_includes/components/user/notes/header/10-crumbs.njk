@@ -1,4 +1,4 @@
-{#- Editorial study header chrome: breadcrumb index, reading time & volume tag. -#}
+{#- Editorial study header chrome: breadcrumb index, reading time, volume tag & human male-voice AI Read Aloud. -#}
 {%- set bkwLib = collections.note | bkwLibraryOf(page.url) -%}
 <div class="bkw-study-bar">
   <nav class="bkw-crumbs" aria-label="Breadcrumb">
@@ -14,6 +14,265 @@
     <span class="bkw-meta__item">{{ content | bkwReadingTime }} MIN READ</span>
     <span class="bkw-meta__dot" aria-hidden="true">·</span>
     <span class="bkw-meta__item">{% if bkwLib %}{{ bkwLib.label }}{% else %}Biblical Study{% endif %}</span>
+    <span class="bkw-tts" data-bkw-tts>
+      <button type="button" class="bkw-tts__btn" data-bkw-tts-toggle aria-label="Read this study aloud" title="Read Aloud (Natural Male Voice)">
+        <svg class="bkw-tts__icon bkw-tts__icon--speaker" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg class="bkw-tts__icon bkw-tts__icon--pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+          <line x1="8" y1="5" x2="8" y2="19"/>
+          <line x1="16" y1="5" x2="16" y2="19"/>
+        </svg>
+        <span data-bkw-tts-label>LISTEN</span>
+      </button>
+      <button type="button" class="bkw-tts__sub" data-bkw-tts-rate hidden aria-label="Change reading speed" title="Reading Speed">1.0×</button>
+      <button type="button" class="bkw-tts__sub bkw-tts__stop" data-bkw-tts-stop hidden aria-label="Stop reading aloud" title="Stop">■</button>
+    </span>
   </div>
 </div>
 <div class="bkw-rule-accent" aria-hidden="true"></div>
+<script>
+(function () {
+  var root = document.querySelector("[data-bkw-tts]");
+  if (!root || root.dataset.bkwTtsInit) return;
+  root.dataset.bkwTtsInit = "1";
+
+  var toggleBtn = root.querySelector("[data-bkw-tts-toggle]");
+  var labelEl = root.querySelector("[data-bkw-tts-label]");
+  var rateBtn = root.querySelector("[data-bkw-tts-rate]");
+  var stopBtn = root.querySelector("[data-bkw-tts-stop]");
+
+  var RATES = [0.9, 1.0, 1.15, 1.25];
+  var rateIdx = 1;
+  var state = "idle"; // idle | loading | playing | paused
+  var chunks = [];
+  var chunkPos = 0;
+  var activeEls = [];
+  var audioEl = null;
+  var blobCache = {}; // index -> Promise<string> (objectURL)
+  var createdUrls = [];
+  var sessionToken = 0;
+
+  function cleanText(raw) {
+    return String(raw || "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function buildChunks() {
+    var main = document.querySelector("main.content");
+    if (!main) return [];
+    var blocks = [];
+    var titleEl = main.querySelector("header h1");
+    if (titleEl) {
+      var tt = cleanText(titleEl.innerText || titleEl.textContent);
+      if (tt.length >= 2) blocks.push({ text: tt + ".", el: titleEl });
+    }
+    var nodes = main.querySelectorAll("h1, h2, h3, h4, p, li, blockquote");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (
+        el.closest(".bkw-study-bar, .bkw-pageturn, .bkw-colophon, .bkw-chat, .bkw-contact, .bkw-resources, .toc, nav, header, footer, script, style") ||
+        el.offsetParent === null
+      ) {
+        continue;
+      }
+      if (el.tagName === "P" && el.parentElement && (el.parentElement.tagName === "LI" || el.parentElement.tagName === "BLOCKQUOTE")) {
+        continue;
+      }
+      var txt = cleanText(el.innerText || el.textContent);
+      if (txt.length < 3) continue;
+      if (!/[.!?。！？]$/.test(txt)) txt += ".";
+      blocks.push({ text: txt, el: el });
+    }
+
+    // Group adjacent blocks into natural ~520-char narration segments (fast first byte + smooth flow)
+    var grouped = [];
+    var bufText = "";
+    var bufEls = [];
+    var targetMax = 520;
+    for (var j = 0; j < blocks.length; j++) {
+      var b = blocks[j];
+      var maxLen = grouped.length === 0 ? 320 : targetMax; // shorter 1st chunk for instant start
+      if (bufText && (bufText.length + b.text.length + 1) > maxLen) {
+        grouped.push({ text: bufText.trim(), els: bufEls });
+        bufText = b.text;
+        bufEls = [b.el];
+      } else {
+        bufText = bufText ? (bufText + " " + b.text) : b.text;
+        bufEls.push(b.el);
+      }
+    }
+    if (bufText.trim()) grouped.push({ text: bufText.trim(), els: bufEls });
+    return grouped;
+  }
+
+  function clearHighlight() {
+    for (var i = 0; i < activeEls.length; i++) {
+      activeEls[i].classList.remove("bkw-tts-speaking");
+    }
+    activeEls = [];
+  }
+
+  function setHighlight(els) {
+    clearHighlight();
+    activeEls = els || [];
+    for (var i = 0; i < activeEls.length; i++) {
+      activeEls[i].classList.add("bkw-tts-speaking");
+    }
+  }
+
+  function revokeAllUrls() {
+    for (var i = 0; i < createdUrls.length; i++) {
+      try { URL.revokeObjectURL(createdUrls[i]); } catch (e) {}
+    }
+    createdUrls = [];
+    blobCache = {};
+  }
+
+  function updateUI() {
+    root.classList.toggle("is-playing", state === "playing");
+    root.classList.toggle("is-paused", state === "paused");
+    root.classList.toggle("is-loading", state === "loading");
+    if (state === "loading") {
+      labelEl.textContent = "LOADING…";
+      toggleBtn.setAttribute("aria-label", "Loading natural male voice");
+      rateBtn.hidden = false;
+      stopBtn.hidden = false;
+    } else if (state === "playing") {
+      labelEl.textContent = "PAUSE";
+      toggleBtn.setAttribute("aria-label", "Pause reading aloud");
+      rateBtn.hidden = false;
+      stopBtn.hidden = false;
+    } else if (state === "paused") {
+      labelEl.textContent = "RESUME";
+      toggleBtn.setAttribute("aria-label", "Resume reading aloud");
+      rateBtn.hidden = false;
+      stopBtn.hidden = false;
+    } else {
+      labelEl.textContent = "LISTEN";
+      toggleBtn.setAttribute("aria-label", "Read this study aloud");
+      rateBtn.hidden = true;
+      stopBtn.hidden = true;
+    }
+    rateBtn.textContent = RATES[rateIdx].toFixed(RATES[rateIdx] % 1 === 0 ? 1 : 2).replace(/0$/, "") + "×";
+  }
+
+  function fetchAudioUrl(idx, token) {
+    if (blobCache[idx]) return blobCache[idx];
+    var text = chunks[idx] ? chunks[idx].text : "";
+    blobCache[idx] = fetch("/api/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("TTS HTTP " + res.status);
+      return res.blob();
+    }).then(function (blob) {
+      if (token !== sessionToken) return null;
+      var url = URL.createObjectURL(blob);
+      createdUrls.push(url);
+      return url;
+    });
+    return blobCache[idx];
+  }
+
+  function stopAll() {
+    sessionToken++;
+    if (audioEl) {
+      try {
+        audioEl.pause();
+        audioEl.onended = null;
+        audioEl.onerror = null;
+        audioEl.src = "";
+      } catch (e) {}
+      audioEl = null;
+    }
+    state = "idle";
+    chunks = [];
+    chunkPos = 0;
+    clearHighlight();
+    revokeAllUrls();
+    updateUI();
+  }
+
+  function playChunk(idx, token) {
+    if (token !== sessionToken) return;
+    if (idx >= chunks.length) {
+      stopAll();
+      return;
+    }
+    chunkPos = idx;
+    state = "loading";
+    updateUI();
+    setHighlight(chunks[idx].els);
+
+    fetchAudioUrl(idx, token)
+      .then(function (url) {
+        if (token !== sessionToken || !url) return;
+        // Prefetch next chunk in the background for seamless transitions
+        if (idx + 1 < chunks.length) {
+          fetchAudioUrl(idx + 1, token).catch(function () {});
+        }
+        var audio = new Audio(url);
+        audioEl = audio;
+        audio.playbackRate = RATES[rateIdx];
+        audio.onended = function () {
+          if (token !== sessionToken) return;
+          playChunk(idx + 1, token);
+        };
+        audio.onerror = function () {
+          if (token !== sessionToken) return;
+          playChunk(idx + 1, token);
+        };
+        return audio.play().then(function () {
+          if (token !== sessionToken) return;
+          state = "playing";
+          updateUI();
+        });
+      })
+      .catch(function () {
+        if (token !== sessionToken) return;
+        stopAll();
+        labelEl.textContent = "UNAVAILABLE";
+        setTimeout(function () {
+          if (state === "idle") labelEl.textContent = "LISTEN";
+        }, 2800);
+      });
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    if (state === "idle") {
+      chunks = buildChunks();
+      if (!chunks.length) return;
+      sessionToken++;
+      playChunk(0, sessionToken);
+    } else if (state === "playing") {
+      if (audioEl) audioEl.pause();
+      state = "paused";
+      updateUI();
+    } else if (state === "paused") {
+      if (audioEl) {
+        audioEl.playbackRate = RATES[rateIdx];
+        audioEl.play().catch(function () {});
+      }
+      state = "playing";
+      updateUI();
+    }
+  });
+
+  rateBtn.addEventListener("click", function () {
+    rateIdx = (rateIdx + 1) % RATES.length;
+    if (audioEl) audioEl.playbackRate = RATES[rateIdx];
+    updateUI();
+  });
+
+  stopBtn.addEventListener("click", stopAll);
+  window.addEventListener("pagehide", stopAll);
+  window.addEventListener("beforeunload", stopAll);
+})();
+</script>

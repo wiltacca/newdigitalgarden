@@ -9,9 +9,9 @@ function userMarkdownSetup(md) {
  * ------------------------------------------------------------------ */
 
 const LIBRARY = {
-  Doctrines: { numeral: "I", label: "Doctrine" },
+  "KJV Bible": { numeral: "I", label: "The King James Bible" },
   Applications: { numeral: "II", label: "Christian Applications" },
-  "KJV Bible": { numeral: "III", label: "The King James Bible" },
+  Doctrines: { numeral: "III", label: "Doctrine" },
   Religions: { numeral: "IV", label: "World Religions" },
 };
 
@@ -152,7 +152,7 @@ function userEleventySetup(eleventyConfig) {
     <p class="bkw-contact__lede">Have a question on biblical doctrine, Christian living, the King James Scriptures, or comparative religion? Write directly using the form and your note will be delivered to our inbox.</p>
     <dl class="bkw-contact__meta">
       <div><dt>RESPONSE</dt><dd>Every inquiry is read personally and answered by email.</dd></div>
-      <div><dt>TOPICS WELCOME</dt><dd>Doctrine · Christian Applications · KJV Bible · World Religions</dd></div>
+      <div><dt>TOPICS WELCOME</dt><dd>KJV Bible · Christian Applications · Doctrine · World Religions</dd></div>
     </dl>
   </div>
   <form class="bkw-contact__form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-bkw-contact-form>
@@ -163,7 +163,7 @@ function userEleventySetup(eleventyConfig) {
       <div class="bkw-field"><label for="bkw-contact-name">Your Name</label><input id="bkw-contact-name" type="text" name="name" placeholder="Full name" required autocomplete="name" /></div>
       <div class="bkw-field"><label for="bkw-contact-email">Your Email</label><input id="bkw-contact-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></div>
     </div>
-    <div class="bkw-field"><label for="bkw-contact-topic">Topic</label><select id="bkw-contact-topic" name="topic"><option value="General Inquiry">General Inquiry</option><option value="Doctrine">Doctrine</option><option value="Christian Applications">Christian Applications</option><option value="The King James Bible">The King James Bible</option><option value="World Religions">World Religions</option></select></div>
+    <div class="bkw-field"><label for="bkw-contact-topic">Topic</label><select id="bkw-contact-topic" name="topic"><option value="General Inquiry">General Inquiry</option><option value="The King James Bible">The King James Bible</option><option value="Christian Applications">Christian Applications</option><option value="Doctrine">Doctrine</option><option value="World Religions">World Religions</option></select></div>
     <div class="bkw-field"><label for="bkw-contact-message">Message</label><textarea id="bkw-contact-message" name="message" rows="5" placeholder="Write your question or message..." required></textarea></div>
     <div class="bkw-contact__foot"><button type="submit" class="bkw-btn bkw-btn--solid bkw-mag"><span>Send Message</span> <i data-lucide="arrow-up-right"></i></button><p class="bkw-contact__status" data-bkw-contact-status role="status" aria-live="polite"></p></div>
   </form>
@@ -223,6 +223,50 @@ function userEleventySetup(eleventyConfig) {
       <span class="bkw-resource-card__desc">Standing for the enduring words of God &amp; KJV scholarship</span>
     </span>
   </a>
+  <a class="bkw-resource-card" href="https://kjvweb.org/" target="_blank" rel="noopener noreferrer">
+    <span class="bkw-resource-card__emblem" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M4.5 7.5C8 7.5 13 8.2 16 10.2C19 8.2 24 7.5 27.5 7.5V23.5C24 23.5 19 24.2 16 26.2C13 24.2 8 23.5 4.5 23.5V7.5Z"/>
+        <line x1="16" y1="10.2" x2="16" y2="26.2"/>
+        <line x1="8" y1="12.5" x2="13" y2="12.5"/>
+        <line x1="8" y1="16" x2="13" y2="16"/>
+        <line x1="19" y1="12.5" x2="24" y2="12.5"/>
+        <line x1="19" y1="16" x2="24" y2="16"/>
+        <path d="M21 7.6V19.5L22.8 17.8L24.6 19.5V7.5" fill="var(--bkw-accent)" stroke="var(--bkw-accent)" stroke-width="1.2"/>
+      </svg>
+    </span>
+    <span class="bkw-resource-card__body">
+      <span class="bkw-resource-card__meta">
+        <span class="bkw-resource-card__num">02</span>
+        <span class="bkw-resource-card__host">KJVWEB.ORG</span>
+        <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
+      </span>
+      <span class="bkw-resource-card__title">KJV Web</span>
+      <span class="bkw-resource-card__desc">Online King James Bible reader, verse search &amp; study tools</span>
+    </span>
+  </a>
+  <a class="bkw-resource-card" href="https://ckjvweb.org/" target="_blank" rel="noopener noreferrer">
+    <span class="bkw-resource-card__emblem" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+        <circle cx="16" cy="16" r="11.5"/>
+        <ellipse cx="16" cy="16" rx="5.2" ry="11.5"/>
+        <line x1="4.8" y1="12.2" x2="27.2" y2="12.2"/>
+        <line x1="4.8" y1="19.8" x2="27.2" y2="19.8"/>
+        <rect x="11.5" y="10.2" width="9" height="11.6" fill="var(--bkw-paper-alt)" stroke="var(--bkw-accent)" stroke-width="1.6"/>
+        <line x1="16" y1="12.6" x2="16" y2="19.4" stroke="var(--bkw-accent)" stroke-width="1.7"/>
+        <line x1="13.5" y1="15.1" x2="18.5" y2="15.1" stroke="var(--bkw-accent)" stroke-width="1.7"/>
+      </svg>
+    </span>
+    <span class="bkw-resource-card__body">
+      <span class="bkw-resource-card__meta">
+        <span class="bkw-resource-card__num">03</span>
+        <span class="bkw-resource-card__host">CKJVWEB.ORG</span>
+        <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
+      </span>
+      <span class="bkw-resource-card__title">CKJV Web · 中文钦定本</span>
+      <span class="bkw-resource-card__desc">Bilingual Chinese–English King James Bible reader, search &amp; study guides</span>
+    </span>
+  </a>
   <a class="bkw-resource-card" href="https://textusreceptusbibles.com/" target="_blank" rel="noopener noreferrer">
     <span class="bkw-resource-card__emblem" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
@@ -237,7 +281,7 @@ function userEleventySetup(eleventyConfig) {
     </span>
     <span class="bkw-resource-card__body">
       <span class="bkw-resource-card__meta">
-        <span class="bkw-resource-card__num">02</span>
+        <span class="bkw-resource-card__num">04</span>
         <span class="bkw-resource-card__host">TEXTUSRECEPTUSBIBLES.COM</span>
         <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
       </span>
@@ -261,7 +305,7 @@ function userEleventySetup(eleventyConfig) {
     </span>
     <span class="bkw-resource-card__body">
       <span class="bkw-resource-card__meta">
-        <span class="bkw-resource-card__num">03</span>
+        <span class="bkw-resource-card__num">05</span>
         <span class="bkw-resource-card__host">KJVCOMPARE.COM</span>
         <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
       </span>
@@ -269,48 +313,26 @@ function userEleventySetup(eleventyConfig) {
       <span class="bkw-resource-card__desc">Side-by-side comparison of KJV &amp; modern Bible versions</span>
     </span>
   </a>
-  <a class="bkw-resource-card" href="https://kjvweb.org/" target="_blank" rel="noopener noreferrer">
+  <a class="bkw-resource-card" href="https://truthischrist.com/" target="_blank" rel="noopener noreferrer">
     <span class="bkw-resource-card__emblem" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
-        <path d="M4.5 7.5C8 7.5 13 8.2 16 10.2C19 8.2 24 7.5 27.5 7.5V23.5C24 23.5 19 24.2 16 26.2C13 24.2 8 23.5 4.5 23.5V7.5Z"/>
-        <line x1="16" y1="10.2" x2="16" y2="26.2"/>
-        <line x1="8" y1="12.5" x2="13" y2="12.5"/>
-        <line x1="8" y1="16" x2="13" y2="16"/>
-        <line x1="19" y1="12.5" x2="24" y2="12.5"/>
-        <line x1="19" y1="16" x2="24" y2="16"/>
-        <path d="M21 7.6V19.5L22.8 17.8L24.6 19.5V7.5" fill="var(--bkw-accent)" stroke="var(--bkw-accent)" stroke-width="1.2"/>
+        <line x1="16" y1="5" x2="16" y2="27" stroke="var(--bkw-accent)" stroke-width="2"/>
+        <line x1="9" y1="12" x2="23" y2="12" stroke="var(--bkw-accent)" stroke-width="2"/>
+        <line x1="7.5" y1="6.5" x2="10.5" y2="9.5"/>
+        <line x1="24.5" y1="6.5" x2="21.5" y2="9.5"/>
+        <line x1="7.5" y1="20.5" x2="10.5" y2="17.5"/>
+        <line x1="24.5" y1="20.5" x2="21.5" y2="17.5"/>
+        <path d="M9.5 27H22.5"/>
       </svg>
     </span>
     <span class="bkw-resource-card__body">
       <span class="bkw-resource-card__meta">
-        <span class="bkw-resource-card__num">04</span>
-        <span class="bkw-resource-card__host">KJVWEB.ORG</span>
+        <span class="bkw-resource-card__num">06</span>
+        <span class="bkw-resource-card__host">TRUTHISCHRIST.COM</span>
         <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
       </span>
-      <span class="bkw-resource-card__title">KJV Web</span>
-      <span class="bkw-resource-card__desc">Online King James Bible reader, verse search &amp; study tools</span>
-    </span>
-  </a>
-  <a class="bkw-resource-card" href="https://ckjvweb.org/" target="_blank" rel="noopener noreferrer">
-    <span class="bkw-resource-card__emblem" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
-        <circle cx="16" cy="16" r="11.5"/>
-        <ellipse cx="16" cy="16" rx="5.2" ry="11.5"/>
-        <line x1="4.8" y1="12.2" x2="27.2" y2="12.2"/>
-        <line x1="4.8" y1="19.8" x2="27.2" y2="19.8"/>
-        <rect x="11.5" y="10.2" width="9" height="11.6" fill="var(--bkw-paper-alt)" stroke="var(--bkw-accent)" stroke-width="1.6"/>
-        <line x1="16" y1="12.6" x2="16" y2="19.4" stroke="var(--bkw-accent)" stroke-width="1.7"/>
-        <line x1="13.5" y1="15.1" x2="18.5" y2="15.1" stroke="var(--bkw-accent)" stroke-width="1.7"/>
-      </svg>
-    </span>
-    <span class="bkw-resource-card__body">
-      <span class="bkw-resource-card__meta">
-        <span class="bkw-resource-card__num">05</span>
-        <span class="bkw-resource-card__host">CKJVWEB.ORG</span>
-        <span class="bkw-resource-card__arrow" aria-hidden="true">↗</span>
-      </span>
-      <span class="bkw-resource-card__title">CKJV Web · 中文钦定本</span>
-      <span class="bkw-resource-card__desc">Bilingual Chinese–English King James Bible reader, search &amp; study guides</span>
+      <span class="bkw-resource-card__title">Truth is Christ</span>
+      <span class="bkw-resource-card__desc">KJV defense, Scripture study tools, charts &amp; gospel resources</span>
     </span>
   </a>
 </section>`;

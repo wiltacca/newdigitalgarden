@@ -36,9 +36,9 @@
     </div>
 
     <nav class="bkw-topnav__links" aria-label="Primary navigation">
-      {{ navDropdown("01", "Doctrine", "/#bkw-vol-doctrines", navDoctrines, 2) }}
+      {{ navDropdown("01", "The King James Bible", "/#bkw-vol-kjv", navKjv, 1) }}
       {{ navDropdown("02", "Christian Applications", "/#bkw-vol-applications", navApplications, 2) }}
-      {{ navDropdown("03", "The King James Bible", "/#bkw-vol-kjv", navKjv, 1) }}
+      {{ navDropdown("03", "Doctrine", "/#bkw-vol-doctrines", navDoctrines, 2) }}
       {{ navDropdown("04", "World Religions", "/#bkw-vol-religions", navReligions, 1) }}
     </nav>
 
@@ -62,16 +62,16 @@
   <nav class="bkw-topnav__drawer" data-bkw-drawer aria-label="Mobile navigation" hidden>
     <a class="bkw-topnav__drawer-home" href="/"><i data-lucide="home"></i> Home</a>
     <details class="bkw-topnav__drawer-group">
-      <summary><span>01</span> Doctrine ({{ navDoctrines.length }})</summary>
-      <ul>{% for item in navDoctrines %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      <summary><span>01</span> The King James Bible ({{ navKjv.length }})</summary>
+      <ul>{% for item in navKjv %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
     </details>
     <details class="bkw-topnav__drawer-group">
       <summary><span>02</span> Christian Applications ({{ navApplications.length }})</summary>
       <ul>{% for item in navApplications %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
     </details>
     <details class="bkw-topnav__drawer-group">
-      <summary><span>03</span> The King James Bible ({{ navKjv.length }})</summary>
-      <ul>{% for item in navKjv %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      <summary><span>03</span> Doctrine ({{ navDoctrines.length }})</summary>
+      <ul>{% for item in navDoctrines %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
     </details>
     <details class="bkw-topnav__drawer-group">
       <summary><span>04</span> World Religions ({{ navReligions.length }})</summary>

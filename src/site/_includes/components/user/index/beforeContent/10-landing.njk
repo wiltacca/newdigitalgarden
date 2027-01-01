@@ -25,13 +25,13 @@
 
     <aside class="bkw-masthead__aside">
       <div class="bkw-index-stack" aria-label="Four Pillars Overview">
-        <a class="bkw-index-row" href="#bkw-vol-doctrines">
+        <a class="bkw-index-row" href="#bkw-vol-kjv">
           <span class="bkw-index-row__num">01</span>
           <span class="bkw-index-row__info">
-            <span class="bkw-index-row__name">Doctrine</span>
-            <span class="bkw-index-row__sub">Salvation, grace &amp; church polity</span>
+            <span class="bkw-index-row__name">The King James Bible</span>
+            <span class="bkw-index-row__sub">1611 history, texts &amp; language</span>
           </span>
-          <span class="bkw-index-row__count">{{ doctrines.length }}</span>
+          <span class="bkw-index-row__count">{{ kjv.length }}</span>
         </a>
         <a class="bkw-index-row" href="#bkw-vol-applications">
           <span class="bkw-index-row__num">02</span>
@@ -41,13 +41,13 @@
           </span>
           <span class="bkw-index-row__count">{{ applications.length }}</span>
         </a>
-        <a class="bkw-index-row" href="#bkw-vol-kjv">
+        <a class="bkw-index-row" href="#bkw-vol-doctrines">
           <span class="bkw-index-row__num">03</span>
           <span class="bkw-index-row__info">
-            <span class="bkw-index-row__name">The King James Bible</span>
-            <span class="bkw-index-row__sub">1611 history, texts &amp; language</span>
+            <span class="bkw-index-row__name">Doctrine</span>
+            <span class="bkw-index-row__sub">Salvation, grace &amp; church polity</span>
           </span>
-          <span class="bkw-index-row__count">{{ kjv.length }}</span>
+          <span class="bkw-index-row__count">{{ doctrines.length }}</span>
         </a>
         <a class="bkw-index-row" href="#bkw-vol-religions">
           <span class="bkw-index-row__num">04</span>
@@ -71,9 +71,9 @@
 
   <div class="bkw-banner" data-bkw-banner role="region" aria-roledescription="carousel" aria-label="Featured Topics">
     <div class="bkw-banner__tabs" role="tablist" aria-label="Choose a topic">
-      <button type="button" class="bkw-banner__tab is-active" role="tab" aria-selected="true" data-slide="0"><span>01</span> Doctrine</button>
+      <button type="button" class="bkw-banner__tab is-active" role="tab" aria-selected="true" data-slide="0"><span>01</span> KJV Bible</button>
       <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="1"><span>02</span> Christian Living</button>
-      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="2"><span>03</span> KJV Bible</button>
+      <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="2"><span>03</span> Doctrine</button>
       <button type="button" class="bkw-banner__tab" role="tab" aria-selected="false" data-slide="3"><span>04</span> World Religions</button>
     </div>
 
@@ -82,14 +82,14 @@
         <div class="bkw-banner__aside-num" aria-hidden="true">01</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__tag">VOL. I · DOCTRINE</span>
-            <span class="bkw-banner__count">{{ doctrines.length }} STUDIES</span>
+            <span class="bkw-banner__tag">VOL. I · THE KING JAMES BIBLE</span>
+            <span class="bkw-banner__count">{{ kjv.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Ye Must Be <em>Born Again</em></h3>
-          <p class="bkw-banner__desc">Salvation by grace, eternal security, Calvinism vs. Free Grace, and church controversies — doctrinal issues weighed carefully against Scripture.</p>
+          <h3 class="bkw-banner__title">Read &amp; Understand <em>KJV English</em></h3>
+          <p class="bkw-banner__desc">Textual preservation, history, archaic words, personal pronouns, and verbs — equipping you to read the 1611 Scriptures with clarity and confidence.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/doctrines/ye-must-be-born-again/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
-            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-doctrines"><span>All {{ doctrines.length }} Studies</span></a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-kjv"><span>All {{ kjv.length }} Studies</span></a>
           </div>
         </div>
       </article>
@@ -114,14 +114,14 @@
         <div class="bkw-banner__aside-num" aria-hidden="true">03</div>
         <div class="bkw-banner__body">
           <div class="bkw-banner__kicker">
-            <span class="bkw-banner__tag">VOL. III · THE KING JAMES BIBLE</span>
-            <span class="bkw-banner__count">{{ kjv.length }} STUDIES</span>
+            <span class="bkw-banner__tag">VOL. III · DOCTRINE</span>
+            <span class="bkw-banner__count">{{ doctrines.length }} STUDIES</span>
           </div>
-          <h3 class="bkw-banner__title">Read &amp; Understand <em>KJV English</em></h3>
-          <p class="bkw-banner__desc">Textual preservation, history, archaic words, personal pronouns, and verbs — equipping you to read the 1611 Scriptures with clarity and confidence.</p>
+          <h3 class="bkw-banner__title">Ye Must Be <em>Born Again</em></h3>
+          <p class="bkw-banner__desc">Salvation by grace, eternal security, Calvinism vs. Free Grace, and church controversies — doctrinal issues weighed carefully against Scripture.</p>
           <div class="bkw-banner__actions">
-            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/kjv-bible/read-and-understand-kjv-bible-english/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
-            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-kjv"><span>All {{ kjv.length }} Studies</span></a>
+            <a class="bkw-btn bkw-btn--solid bkw-mag" href="/contents/doctrines/ye-must-be-born-again/"><span>Read Study</span> <i data-lucide="arrow-up-right"></i></a>
+            <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-vol-doctrines"><span>All {{ doctrines.length }} Studies</span></a>
           </div>
         </div>
       </article>
@@ -186,9 +186,9 @@
   </div>
 
   <div class="bkw-bento">
-    {{ bentoVolume("bkw-vol-doctrines", "I", "Doctrine", "Grace, salvation, eternal security, Calvinism, and church controversies weighed against Scripture.", doctrines, "bkw-bento__cell--wide") }}
+    {{ bentoVolume("bkw-vol-kjv", "I", "The King James Bible", "Textual preservation, history, archaic vocabulary, pronouns, and verbs of the 1611 Authorized Version.", kjv, "bkw-bento__cell--wide") }}
     {{ bentoVolume("bkw-vol-applications", "II", "Christian Applications", "The parables, Sermon on the Mount, spiritual warfare, faith, and biblical discernment for daily life.", applications, "bkw-bento__cell--narrow") }}
-    {{ bentoVolume("bkw-vol-kjv", "III", "The King James Bible", "Textual preservation, history, archaic vocabulary, pronouns, and verbs of the 1611 Authorized Version.", kjv, "bkw-bento__cell--narrow") }}
+    {{ bentoVolume("bkw-vol-doctrines", "III", "Doctrine", "Grace, salvation, eternal security, Calvinism, and church controversies weighed against Scripture.", doctrines, "bkw-bento__cell--narrow") }}
     {{ bentoVolume("bkw-vol-religions", "IV", "World Religions", "Buddhism, Taoism, Confucianism, Guanyin, Yiguandao, and folk traditions examined from a Christian perspective.", religions, "bkw-bento__cell--wide") }}
   </div>
 </section>

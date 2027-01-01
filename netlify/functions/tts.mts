@@ -1,4 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
+import { getStore } from "@netlify/blobs";
 import { GoogleGenAI } from "@google/genai";
 
 interface TtsRequestBody {
@@ -20,8 +21,8 @@ function pcm16ToWav(pcm: Uint8Array, sampleRate = 24000, channels = 1, bitDepth 
   view.setUint32(4, 36 + pcm.byteLength, true);
   writeStr(8, "WAVE");
   writeStr(12, "fmt ");
-  view.setUint32(16, 16, true); // PCM chunk size
-  view.setUint16(20, 1, true); // Audio format = PCM
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
   view.setUint16(22, channels, true);
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, byteRate, true);
@@ -40,7 +41,46 @@ function base64ToUint8Array(b64: string): Uint8Array {
   return bytes;
 }
 
+async function sha256Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 export default async (req: Request, _context: Context) => {
+  const body = (await req.json().catch(() => null)) as TtsRequestBody | null;
+  const rawText = typeof body?.text === "string" ? body.text.trim() : "";
+  if (!rawText) {
+    return Response.json({ error: "Missing text to speak." }, { status: 400 });
+  }
+
+  // Keep chunks concise (~450 chars) so synthesis finishes well under Netlify's 10s limit
+  const text = rawText.slice(0, 700);
+  const voiceName = Netlify.env.get("GEMINI_TTS_VOICE") || "Charon";
+  const cacheKey = `v1-${voiceName.toLowerCase()}-${await sha256Hex(text)}`;
+
+  // 1. Check Netlify Blobs cache first (instant ~80ms playback, zero Gemini quota used!)
+  let blobStore: ReturnType<typeof getStore> | null = null;
+  try {
+    blobStore = getStore("bkw-tts-audio");
+    const cached = await blobStore.get(cacheKey, { type: "arrayBuffer" });
+    if (cached && cached.byteLength > 44) {
+      return new Response(cached, {
+        status: 200,
+        headers: {
+          "content-type": "audio/wav",
+          "cache-control": "public, max-age=86400",
+          "x-bkw-tts-cache": "HIT",
+        },
+      });
+    }
+  } catch {
+    blobStore = null;
+  }
+
+  // 2. Cache miss: synthesize via Google Gemini neural TTS (v1beta)
   const apiKey = Netlify.env.get("GEMINI_API_KEY") || Netlify.env.get("KEY");
   if (!apiKey && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
     return Response.json(
@@ -49,15 +89,6 @@ export default async (req: Request, _context: Context) => {
     );
   }
 
-  const body = (await req.json().catch(() => null)) as TtsRequestBody | null;
-  const rawText = typeof body?.text === "string" ? body.text.trim() : "";
-  if (!rawText) {
-    return Response.json({ error: "Missing text to speak." }, { status: 400 });
-  }
-
-  // Keep chunks concise for fast first-audio latency and crisp narration
-  const text = rawText.slice(0, 1200);
-  const voiceName = Netlify.env.get("GEMINI_TTS_VOICE") || "Charon";
   const preferredModel = Netlify.env.get("GEMINI_TTS_MODEL");
   const candidateModels = preferredModel
     ? [preferredModel]
@@ -66,7 +97,9 @@ export default async (req: Request, _context: Context) => {
   const genAI = apiKey
     ? new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } })
     : new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
   let lastError = "TTS generation failed.";
+  let isRateLimited = false;
 
   for (const model of candidateModels) {
     try {
@@ -107,34 +140,48 @@ export default async (req: Request, _context: Context) => {
       const mimeType = part.inlineData.mimeType || "audio/L16;rate=24000";
       const rawBytes = base64ToUint8Array(part.inlineData.data);
 
-      // If Gemini returned already-encoded WAV/MP3/OGG, stream it directly; otherwise wrap PCM16 in WAV
+      let audioBytes: Uint8Array;
+      let contentType = "audio/wav";
       if (/audio\/(wav|mpeg|mp3|ogg|webm)/i.test(mimeType)) {
-        return new Response(rawBytes, {
-          status: 200,
-          headers: {
-            "content-type": mimeType,
-            "cache-control": "public, max-age=3600",
-          },
-        });
+        audioBytes = rawBytes;
+        contentType = mimeType;
+      } else {
+        const rateMatch = mimeType.match(/rate=(\d+)/i);
+        const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        audioBytes = pcm16ToWav(rawBytes, sampleRate, 1, 16);
       }
 
-      const rateMatch = mimeType.match(/rate=(\d+)/i);
-      const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-      const wav = pcm16ToWav(rawBytes, sampleRate, 1, 16);
+      // 3. Persist in Netlify Blobs so all future replays & visitors are instant and quota-free
+      if (blobStore && contentType === "audio/wav") {
+        try {
+          await blobStore.set(cacheKey, audioBytes.buffer.slice(audioBytes.byteOffset, audioBytes.byteOffset + audioBytes.byteLength));
+        } catch {
+          // Non-fatal: still return synthesized audio
+        }
+      }
 
-      return new Response(wav, {
+      return new Response(audioBytes, {
         status: 200,
         headers: {
-          "content-type": "audio/wav",
-          "cache-control": "public, max-age=3600",
+          "content-type": contentType,
+          "cache-control": "public, max-age=86400",
+          "x-bkw-tts-cache": "MISS",
         },
       });
     } catch (err) {
-      lastError = err instanceof Error ? err.message : "Failed to synthesize speech.";
+      const msg = err instanceof Error ? err.message : "Failed to synthesize speech.";
+      lastError = msg;
+      if (/429|RESOURCE_EXHAUSTED|quota|rate/i.test(msg)) {
+        isRateLimited = true;
+        break;
+      }
     }
   }
 
-  return Response.json({ error: lastError }, { status: 502 });
+  return Response.json(
+    { error: lastError },
+    { status: isRateLimited ? 429 : 502 }
+  );
 };
 
 export const config: Config = {
@@ -144,6 +191,6 @@ export const config: Config = {
     action: "rate_limit",
     aggregateBy: "ip",
     windowSize: 60,
-    windowLimit: 30,
+    windowLimit: 40,
   },
 };

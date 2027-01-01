@@ -90,14 +90,14 @@
       blocks.push({ text: txt, el: el });
     }
 
-    // Group adjacent blocks into natural ~520-char narration segments (fast first byte + smooth flow)
+    // Group adjacent blocks into concise ~380-char segments (fast synthesis under 10s limit + natural pacing)
     var grouped = [];
     var bufText = "";
     var bufEls = [];
-    var targetMax = 520;
+    var targetMax = 380;
     for (var j = 0; j < blocks.length; j++) {
       var b = blocks[j];
-      var maxLen = grouped.length === 0 ? 320 : targetMax; // shorter 1st chunk for instant start
+      var maxLen = grouped.length === 0 ? 280 : targetMax;
       if (bufText && (bufText.length + b.text.length + 1) > maxLen) {
         grouped.push({ text: bufText.trim(), els: bufEls });
         bufText = b.text;
@@ -159,26 +159,35 @@
       rateBtn.hidden = true;
       stopBtn.hidden = true;
     }
-    rateBtn.textContent = RATES[rateIdx].toFixed(RATES[rateIdx] % 1 === 0 ? 1 : 2).replace(/0$/, "") + "×";
+    var r = RATES[rateIdx];
+    rateBtn.textContent = (Number.isInteger(r) ? r.toFixed(1) : String(r)) + "×";
   }
 
-  function fetchAudioUrl(idx, token) {
+  function fetchAudioUrl(idx, token, attempt) {
+    attempt = attempt || 0;
     if (blobCache[idx]) return blobCache[idx];
     var text = chunks[idx] ? chunks[idx].text : "";
-    blobCache[idx] = fetch("/api/tts", {
+    var req = fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text })
     }).then(function (res) {
+      if ((res.status === 429 || res.status === 502 || res.status === 504) && attempt < 1) {
+        delete blobCache[idx];
+        return new Promise(function (resolve) {
+          setTimeout(function () { resolve(fetchAudioUrl(idx, token, attempt + 1)); }, 2500);
+        });
+      }
       if (!res.ok) throw new Error("TTS HTTP " + res.status);
-      return res.blob();
-    }).then(function (blob) {
-      if (token !== sessionToken) return null;
-      var url = URL.createObjectURL(blob);
-      createdUrls.push(url);
-      return url;
+      return res.blob().then(function (blob) {
+        if (token !== sessionToken) return null;
+        var url = URL.createObjectURL(blob);
+        createdUrls.push(url);
+        return url;
+      });
     });
-    return blobCache[idx];
+    blobCache[idx] = req;
+    return req;
   }
 
   function stopAll() {
@@ -214,13 +223,17 @@
     fetchAudioUrl(idx, token)
       .then(function (url) {
         if (token !== sessionToken || !url) return;
-        // Prefetch next chunk in the background for seamless transitions
-        if (idx + 1 < chunks.length) {
-          fetchAudioUrl(idx + 1, token).catch(function () {});
-        }
         var audio = new Audio(url);
         audioEl = audio;
         audio.playbackRate = RATES[rateIdx];
+        var prefetchedNext = false;
+        audio.ontimeupdate = function () {
+          if (prefetchedNext || token !== sessionToken) return;
+          if (audio.duration > 0 && audio.currentTime >= audio.duration * 0.45 && idx + 1 < chunks.length) {
+            prefetchedNext = true;
+            fetchAudioUrl(idx + 1, token).catch(function () {});
+          }
+        };
         audio.onended = function () {
           if (token !== sessionToken) return;
           playChunk(idx + 1, token);

@@ -63,7 +63,9 @@ export default async (req: Request, _context: Context) => {
     ? [preferredModel]
     : ["gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts"];
 
-  const genAI = apiKey ? new GoogleGenAI({ apiKey }) : new GoogleGenAI({});
+  const genAI = apiKey
+    ? new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } })
+    : new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   let lastError = "TTS generation failed.";
 
   for (const model of candidateModels) {

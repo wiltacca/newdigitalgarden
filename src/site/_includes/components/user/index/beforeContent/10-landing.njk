@@ -7,13 +7,14 @@
 {%- set total = collections.note | bkwCount -%}
 
 <section class="bkw-masthead" aria-labelledby="bkw-hero-title">
+  <h1 id="bkw-hero-title" class="bkw-sr-only">Bible Knowledge Web</h1>
+  <figure class="bkw-masthead__visual">
+    <img src="/img/bkw-hero-banner.gif" alt="Bible Knowledge Web" width="960" height="540" fetchpriority="high" decoding="async">
+  </figure>
   <div class="bkw-masthead__grid">
     <div class="bkw-masthead__main">
-      <h1 id="bkw-hero-title" class="bkw-masthead__title">
-        <span class="bkw-masthead__line">Bible</span>
-        <span class="bkw-masthead__line bkw-masthead__line--indent"><em>Knowledge</em> Web</span>
-      </h1>
-      <p class="bkw-masthead__lede">An independent theological archive exploring biblical doctrine, practical Christian living, the King James Scriptures, and world religions — equipping believers and seekers with clarity and discernment.</p>
+      <p class="bkw-masthead__kicker">INDEPENDENT THEOLOGICAL ARCHIVE · {{ total }} STUDIES</p>
+      <p class="bkw-masthead__statement">Equipping believers and seekers with a comprehensive, literal understanding of the <em>King James Holy Scriptures</em>, practical Christian living, sound biblical doctrine, and discernment across world religions.</p>
       <div class="bkw-masthead__cta">
         <a class="bkw-btn bkw-btn--solid bkw-mag" href="#bkw-library"><span>Explore {{ total }} Studies</span> <i data-lucide="arrow-down-right"></i></a>
         <a class="bkw-btn bkw-btn--outline bkw-mag" href="#bkw-spotlight"><span>Featured Topics</span></a>
@@ -193,7 +194,7 @@
   </div>
 </section>
 
-<section class="bkw-ledger-section" aria-labelledby="bkw-latest-title">
+<section class="bkw-ledger-section" id="bkw-latest" aria-labelledby="bkw-latest-title">
   <div class="bkw-section-head">
     <span class="bkw-section-head__num">03</span>
     <h2 id="bkw-latest-title" class="bkw-section-head__title">Newly Inscribed</h2>
@@ -214,9 +215,9 @@
   </ol>
 </section>
 
-<div class="bkw-section-head bkw-section-head--essay">
+<div class="bkw-section-head bkw-section-head--essay" id="bkw-charter">
   <span class="bkw-section-head__num">04</span>
-  <span class="bkw-section-head__title">Ministry Overview &amp; Resources</span>
+  <h2 class="bkw-section-head__title">Ministry Charter &amp; Core Goals</h2>
   <span class="bkw-section-head__meta">FOUNDATIONS</span>
 </div>
 

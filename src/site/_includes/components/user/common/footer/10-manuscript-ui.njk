@@ -233,7 +233,7 @@
     }
 
     /* Hardware-accelerated scroll reveals */
-    var targets = main.querySelectorAll(".bkw-bento__cell, .bkw-ledger__row, .bkw-section-head, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote");
+    var targets = main.querySelectorAll(".bkw-bento__cell, .bkw-ledger__row, .bkw-section-head, .bkw-goal-card, .bkw-studio-panel, .bkw-reason-row, .bkw-figure-plate, .bkw-conclusion-plaque, :scope > h2, :scope > .callout, :scope > .table-wrapper, :scope > blockquote");
     if (reduce || !("IntersectionObserver" in window)) {
       targets.forEach(function (el) { el.classList.add("bkw-in"); });
       return;

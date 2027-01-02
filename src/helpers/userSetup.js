@@ -1,3 +1,5 @@
+const { transformHomeHtml } = require("./bkwHomeTransform");
+
 function userMarkdownSetup(md) {
   // The md parameter stands for the markdown-it instance used throughout the site generator.
   // Feel free to add any plugin you want here instead of /.eleventy.js
@@ -365,7 +367,7 @@ function userEleventySetup(eleventyConfig) {
     // 5b. Remove redundant "HOME: Bible Knowledge Web (BKW)" heading on Home page (Obsidian-publish proof)
     out = out.replace(/<h1[^>]*>\s*(?:⛪|&#9962;)?\s*HOME:\s*Bible Knowledge Web\s*\(BKW\)\s*<\/h1>/gi, "");
     // 6. Upgrade Home hero banner, KJV pronoun rule card & 3 manuscript/tree diagrams (Obsidian-publish proof)
-    out = out.replace(/\/img\/user\/Attachments\/bible_knowledge_banner\.png/gi, "/img/bkw-hero-banner.jpg");
+    out = out.replace(/\/img\/user\/Attachments\/bible_knowledge_banner\.png/gi, "/img/bkw-hero-banner.gif");
     out = out.replace(
       /<img([^>]*?)src="\/img\/user\/Attachments\/Pasted(?:%20|\s)image(?:%20|\s)20250421023843\.png"([^>]*?)>/gi,
       '<img src="/img/kjv-pronoun-rule.png" alt="Remember the Rule: T words are Singular, Y words are Plural in the King James Bible" style="width:100%;max-width:680px;height:auto;">'
@@ -379,9 +381,10 @@ function userEleventySetup(eleventyConfig) {
       /<img([^>]*?)src="\/img\/user\/Attachments\/Evil(?:%20|\s)Fruit(?:%20|\s)Tree\.png"([^>]*?)>/gi,
       '<figure class="bkw-diagram-fig"><img$1src="/img/evil-fruit-tree-3d.png"$2><figcaption class="bkw-diagram-quote">“... a corrupt tree bringeth forth evil fruit.”</figcaption></figure>'
     );
-    // 7. Give Home page a clean site title instead of "WELCOME"
-    if (/[\\/]index\.html$/i.test(outputPath) && !/[\\/]contents[\\/]/i.test(outputPath)) {
+    // 7. Give Home page a clean site title instead of "WELCOME" and run unified Home Page editorial integration
+    if ((/[\\/]index\.html$/i.test(outputPath) && !/[\\/]contents[\\/]/i.test(outputPath)) || out.includes('class="bkw-masthead"')) {
       out = out.replace(/<title>\s*WELCOME\s*<\/title>/i, "<title>Bible Knowledge Web</title>");
+      out = transformHomeHtml(out, { BKW_RESOURCES_HTML, BKW_CONTACT_HTML });
     }
     return out;
   });

@@ -1,44 +1,23 @@
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { GoogleGenAI } from "@google/genai";
+import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 
 interface TtsRequestBody {
   text?: string;
-  voice?: string;
 }
 
-function pcm16ToWav(pcm: Uint8Array, sampleRate = 24000, channels = 1, bitDepth = 16): Uint8Array {
-  const byteRate = (sampleRate * channels * bitDepth) / 8;
-  const blockAlign = (channels * bitDepth) / 8;
-  const wav = new Uint8Array(44 + pcm.byteLength);
-  const view = new DataView(wav.buffer);
+const VOICE_ID = "en-GB-RyanNeural"; // Ryan — British English, Male
+const SPEAKING_RATE = "-12%";        // 12% slower
+const VOICE_PITCH = "-3Hz";          // -3 Hz
+const MAX_CHARS = 1200;
 
-  const writeStr = (offset: number, str: string) => {
-    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-  };
-
-  writeStr(0, "RIFF");
-  view.setUint32(4, 36 + pcm.byteLength, true);
-  writeStr(8, "WAVE");
-  writeStr(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, channels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, byteRate, true);
-  view.setUint16(32, blockAlign, true);
-  view.setUint16(34, bitDepth, true);
-  writeStr(36, "data");
-  view.setUint32(40, pcm.byteLength, true);
-  wav.set(pcm, 44);
-  return wav;
-}
-
-function base64ToUint8Array(b64: string): Uint8Array {
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 async function sha256Hex(input: string): Promise<string> {
@@ -49,6 +28,49 @@ async function sha256Hex(input: string): Promise<string> {
     .join("");
 }
 
+async function synthesizeEdgeMp3(text: string): Promise<Uint8Array> {
+  const tts = new MsEdgeTTS();
+  try {
+    await tts.setMetadata(VOICE_ID, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    const { audioStream } = tts.toStream(escapeXml(text), {
+      rate: SPEAKING_RATE,
+      pitch: VOICE_PITCH,
+    });
+
+    const chunks: Uint8Array[] = [];
+    await new Promise<void>((resolve, reject) => {
+      let settled = false;
+      const done = (err?: unknown) => {
+        if (settled) return;
+        settled = true;
+        if (err) reject(err);
+        else resolve();
+      };
+      audioStream.on("data", (chunk: Buffer | Uint8Array) => {
+        chunks.push(chunk instanceof Uint8Array ? chunk : new Uint8Array(chunk));
+      });
+      audioStream.on("end", () => done());
+      audioStream.on("close", () => done());
+      audioStream.on("error", (err: unknown) => done(err));
+    });
+
+    const totalLen = chunks.reduce((sum, c) => sum + c.byteLength, 0);
+    const merged = new Uint8Array(totalLen);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return merged;
+  } finally {
+    try {
+      tts.close();
+    } catch {
+      // ignore close errors
+    }
+  }
+}
+
 export default async (req: Request, _context: Context) => {
   const body = (await req.json().catch(() => null)) as TtsRequestBody | null;
   const rawText = typeof body?.text === "string" ? body.text.trim() : "";
@@ -56,23 +78,23 @@ export default async (req: Request, _context: Context) => {
     return Response.json({ error: "Missing text to speak." }, { status: 400 });
   }
 
-  // Keep chunks concise (~450 chars) so synthesis finishes well under Netlify's 10s limit
-  const text = rawText.slice(0, 700);
-  const voiceName = Netlify.env.get("GEMINI_TTS_VOICE") || "Charon";
-  const cacheKey = `v1-${voiceName.toLowerCase()}-${await sha256Hex(text)}`;
+  const text = rawText.slice(0, MAX_CHARS);
+  const voice = Netlify.env.get("EDGE_TTS_VOICE") || VOICE_ID;
+  const cacheKey = `edge-v1-${voice.toLowerCase()}-r12-p3-${await sha256Hex(text)}`;
 
-  // 1. Check Netlify Blobs cache first (instant ~80ms playback, zero Gemini quota used!)
+  // 1. Check Netlify Blobs persistent cache first (instant MP3 playback!)
   let blobStore: ReturnType<typeof getStore> | null = null;
   try {
-    blobStore = getStore("bkw-tts-audio");
+    blobStore = getStore("bkw-tts-mp3");
     const cached = await blobStore.get(cacheKey, { type: "arrayBuffer" });
-    if (cached && cached.byteLength > 44) {
+    if (cached && cached.byteLength > 256) {
       return new Response(cached, {
         status: 200,
         headers: {
-          "content-type": "audio/wav",
-          "cache-control": "public, max-age=86400",
+          "content-type": "audio/mpeg",
+          "cache-control": "public, max-age=604800",
           "x-bkw-tts-cache": "HIT",
+          "x-bkw-tts-voice": voice,
         },
       });
     }
@@ -80,108 +102,47 @@ export default async (req: Request, _context: Context) => {
     blobStore = null;
   }
 
-  // 2. Cache miss: synthesize via Google Gemini neural TTS (v1beta)
-  const apiKey = Netlify.env.get("GEMINI_API_KEY") || Netlify.env.get("KEY");
-  if (!apiKey && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
-    return Response.json(
-      { error: "GEMINI_API_KEY is not configured in Netlify Environment Variables." },
-      { status: 503 }
-    );
+  // 2. Cache miss: generate narration via Microsoft Edge Neural TTS (Ryan)
+  let mp3Bytes: Uint8Array;
+  try {
+    mp3Bytes = await synthesizeEdgeMp3(text);
+    if (!mp3Bytes || mp3Bytes.byteLength < 128) {
+      return Response.json({ error: "Empty audio stream from Edge TTS." }, { status: 502 });
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Microsoft Edge TTS synthesis failed.";
+    return Response.json({ error: msg }, { status: 502 });
   }
 
-  const preferredModel = Netlify.env.get("GEMINI_TTS_MODEL");
-  const candidateModels = preferredModel
-    ? [preferredModel]
-    : ["gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts"];
-
-  const genAI = apiKey
-    ? new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } })
-    : new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-
-  let lastError = "TTS generation failed.";
-  let isRateLimited = false;
-
-  for (const model of candidateModels) {
+  // 3. Persist MP3 recording in Netlify Blobs for future instant playback
+  if (blobStore) {
     try {
-      const response = await genAI.models.generateContent({
-        model,
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text:
-                  "Read the following biblical study passage aloud in a calm, warm, natural human male voice with clear pacing and expression. Read only the passage itself without adding commentary:\n\n" +
-                  text,
-              },
-            ],
+      await blobStore.set(
+        cacheKey,
+        mp3Bytes.buffer.slice(mp3Bytes.byteOffset, mp3Bytes.byteOffset + mp3Bytes.byteLength),
+        {
+          metadata: {
+            voice,
+            rate: SPEAKING_RATE,
+            pitch: VOICE_PITCH,
+            format: "audio/mpeg",
           },
-        ],
-        config: {
-          responseModalities: ["AUDIO"],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: {
-                voiceName,
-              },
-            },
-          },
-        },
-      });
-
-      const part = response.candidates?.[0]?.content?.parts?.find(
-        (p) => p.inlineData && typeof p.inlineData.data === "string"
-      );
-      if (!part?.inlineData?.data) {
-        lastError = "No audio data returned by Gemini TTS.";
-        continue;
-      }
-
-      const mimeType = part.inlineData.mimeType || "audio/L16;rate=24000";
-      const rawBytes = base64ToUint8Array(part.inlineData.data);
-
-      let audioBytes: Uint8Array;
-      let contentType = "audio/wav";
-      if (/audio\/(wav|mpeg|mp3|ogg|webm)/i.test(mimeType)) {
-        audioBytes = rawBytes;
-        contentType = mimeType;
-      } else {
-        const rateMatch = mimeType.match(/rate=(\d+)/i);
-        const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-        audioBytes = pcm16ToWav(rawBytes, sampleRate, 1, 16);
-      }
-
-      // 3. Persist in Netlify Blobs so all future replays & visitors are instant and quota-free
-      if (blobStore && contentType === "audio/wav") {
-        try {
-          await blobStore.set(cacheKey, audioBytes.buffer.slice(audioBytes.byteOffset, audioBytes.byteOffset + audioBytes.byteLength));
-        } catch {
-          // Non-fatal: still return synthesized audio
         }
-      }
-
-      return new Response(audioBytes, {
-        status: 200,
-        headers: {
-          "content-type": contentType,
-          "cache-control": "public, max-age=86400",
-          "x-bkw-tts-cache": "MISS",
-        },
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to synthesize speech.";
-      lastError = msg;
-      if (/429|RESOURCE_EXHAUSTED|quota|rate/i.test(msg)) {
-        isRateLimited = true;
-        break;
-      }
+      );
+    } catch {
+      // Non-fatal: still return generated MP3 audio
     }
   }
 
-  return Response.json(
-    { error: lastError },
-    { status: isRateLimited ? 429 : 502 }
-  );
+  return new Response(mp3Bytes, {
+    status: 200,
+    headers: {
+      "content-type": "audio/mpeg",
+      "cache-control": "public, max-age=604800",
+      "x-bkw-tts-cache": "MISS",
+      "x-bkw-tts-voice": voice,
+    },
+  });
 };
 
 export const config: Config = {
@@ -191,6 +152,6 @@ export const config: Config = {
     action: "rate_limit",
     aggregateBy: "ip",
     windowSize: 60,
-    windowLimit: 40,
+    windowLimit: 60,
   },
 };

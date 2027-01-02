@@ -15,7 +15,7 @@
     <span class="bkw-meta__dot" aria-hidden="true">·</span>
     <span class="bkw-meta__item">{% if bkwLib %}{{ bkwLib.label }}{% else %}Biblical Study{% endif %}</span>
     <span class="bkw-tts" data-bkw-tts>
-      <button type="button" class="bkw-tts__btn" data-bkw-tts-toggle aria-label="Read this study aloud" title="Read Aloud (Natural Male Voice)">
+      <button type="button" class="bkw-tts__btn" data-bkw-tts-toggle aria-label="Read this study aloud" title="Read Aloud — Ryan (British Male Neural Voice)">
         <svg class="bkw-tts__icon bkw-tts__icon--speaker" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -64,6 +64,26 @@
   }
 
   function buildChunks() {
+    // If the user highlighted specific text (e.g., an individual Bible verse or paragraph), narrate that selection first
+    var sel = window.getSelection ? cleanText(window.getSelection().toString()) : "";
+    if (sel.length >= 4) {
+      var selChunks = [];
+      var sentences = sel.match(/[^.!?。！？]+[.!?。！？]*/g) || [sel];
+      var sBuf = "";
+      for (var s = 0; s < sentences.length; s++) {
+        var piece = sentences[s].trim();
+        if (!piece) continue;
+        if (sBuf && (sBuf.length + piece.length + 1) > 550) {
+          selChunks.push({ text: sBuf.trim(), els: [] });
+          sBuf = piece;
+        } else {
+          sBuf = sBuf ? (sBuf + " " + piece) : piece;
+        }
+      }
+      if (sBuf.trim()) selChunks.push({ text: sBuf.trim(), els: [] });
+      if (selChunks.length) return selChunks;
+    }
+
     var main = document.querySelector("main.content");
     if (!main) return [];
     var blocks = [];
@@ -90,14 +110,14 @@
       blocks.push({ text: txt, el: el });
     }
 
-    // Group adjacent blocks into concise ~380-char segments (fast synthesis under 10s limit + natural pacing)
+    // Group adjacent blocks into smooth ~550-char segments for fast Edge TTS MP3 streaming & caching
     var grouped = [];
     var bufText = "";
     var bufEls = [];
-    var targetMax = 380;
+    var targetMax = 550;
     for (var j = 0; j < blocks.length; j++) {
       var b = blocks[j];
-      var maxLen = grouped.length === 0 ? 280 : targetMax;
+      var maxLen = grouped.length === 0 ? 340 : targetMax;
       if (bufText && (bufText.length + b.text.length + 1) > maxLen) {
         grouped.push({ text: bufText.trim(), els: bufEls });
         bufText = b.text;
@@ -229,7 +249,7 @@
         var prefetchedNext = false;
         audio.ontimeupdate = function () {
           if (prefetchedNext || token !== sessionToken) return;
-          if (audio.duration > 0 && audio.currentTime >= audio.duration * 0.45 && idx + 1 < chunks.length) {
+          if (audio.duration > 0 && audio.currentTime >= audio.duration * 0.35 && idx + 1 < chunks.length) {
             prefetchedNext = true;
             fetchAudioUrl(idx + 1, token).catch(function () {});
           }

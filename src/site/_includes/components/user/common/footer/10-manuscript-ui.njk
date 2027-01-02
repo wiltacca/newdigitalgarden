@@ -40,6 +40,9 @@
       {{ navDropdown("02", "Christian Applications", "/#bkw-vol-applications", navApplications, 2) }}
       {{ navDropdown("03", "Doctrine", "/#bkw-vol-doctrines", navDoctrines, 2) }}
       {{ navDropdown("04", "World Religions", "/#bkw-vol-religions", navReligions, 1) }}
+      <div class="bkw-topnav__item bkw-topnav__item--plain">
+        <a class="bkw-topnav__trigger bkw-topnav__trigger--plain" href="/about/">About Us</a>
+      </div>
     </nav>
 
     <div class="bkw-topnav__utils">
@@ -77,6 +80,7 @@
       <summary><span>04</span> World Religions ({{ navReligions.length }})</summary>
       <ul>{% for item in navReligions %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
     </details>
+    <a class="bkw-topnav__drawer-link" href="/about/">About Us</a>
   </nav>
 </header>
 <button type="button" class="bkw-top bkw-mag" aria-label="Back to top" title="Back to top"><i data-lucide="arrow-up"></i></button>
@@ -122,9 +126,13 @@
       });
     }
 
-    /* Highlight Home link when on home page */
+    /* Highlight current top-level link (Home or About Us) */
     if (location.pathname === "/" || location.pathname === "/index.html") {
       document.querySelectorAll('.bkw-topnav__links a[href="/"]').forEach(function (a) {
+        a.classList.add("is-current");
+      });
+    } else if (/^\/about\/?$/i.test(location.pathname)) {
+      document.querySelectorAll('.bkw-topnav__links a[href="/about/"]').forEach(function (a) {
         a.classList.add("is-current");
       });
     }

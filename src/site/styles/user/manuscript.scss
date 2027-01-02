@@ -215,7 +215,35 @@ body.theme-dark {
 .bkw-topnav__links {
   display: inline-flex;
   align-items: center;
-  gap: 1.05rem;
+  gap: 0.95rem;
+}
+
+.bkw-topnav__item--plain {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--bkw-rule);
+  height: auto !important;
+}
+
+.bkw-topnav__trigger--plain.is-current {
+  color: var(--bkw-ink) !important;
+  border-bottom-color: var(--bkw-accent);
+}
+
+.bkw-topnav__drawer-link {
+  display: block;
+  font-family: var(--bkw-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--bkw-ink) !important;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--bkw-rule);
+
+  &:hover {
+    color: var(--bkw-accent) !important;
+  }
 }
 
 .bkw-topnav__item {
@@ -3769,5 +3797,270 @@ body.backlinks-note-icon .backlink-card[data-note-icon]::before,
   .bkw-figure-plate__bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   About Us Editorial Page
+   ========================================================================== */
+.bkw-about-hero {
+  border: 1px solid var(--bkw-ink);
+  border-top: 3px solid var(--bkw-accent);
+  background: var(--bkw-paper-lift);
+  padding: 0;
+  margin: 0.5rem 0 2.4rem;
+}
+
+.bkw-about-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 225px;
+}
+
+.bkw-about-hero__main {
+  padding: 2rem 2rem 1.85rem;
+  border-right: 1px solid var(--bkw-rule);
+}
+
+.bkw-about-hero__kicker {
+  font-family: var(--bkw-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bkw-accent);
+  margin: 0 0 0.65rem !important;
+}
+
+.bkw-about-hero__title {
+  font-family: var(--bkw-font-display) !important;
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  margin: 0 0 1.05rem !important;
+  padding: 0 !important;
+  border: none !important;
+
+  em {
+    font-style: italic;
+    color: var(--bkw-accent);
+  }
+}
+
+.bkw-about-badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem !important;
+  padding: 0 !important;
+
+  li {
+    margin: 0 !important;
+    padding: 0.22rem 0.58rem;
+    font-family: var(--bkw-font-mono);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bkw-ink);
+    background: var(--bkw-paper);
+    border: 1px solid var(--bkw-rule-strong);
+
+    &:first-child,
+    &:nth-child(2) {
+      border-color: var(--bkw-accent);
+      color: var(--bkw-accent);
+      background: var(--bkw-accent-wash);
+    }
+  }
+}
+
+.bkw-about-hero__lede {
+  font-family: var(--bkw-font-display);
+  font-size: clamp(1.06rem, 1.55vw, 1.2rem);
+  line-height: 1.58;
+  color: var(--bkw-ink);
+  margin: 0 !important;
+  max-width: 60ch;
+
+  em {
+    font-style: italic;
+    color: var(--bkw-accent);
+  }
+}
+
+.bkw-about-hero__seal {
+  padding: 1.85rem 1.35rem;
+  background: var(--bkw-paper-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.bkw-about-seal__mark {
+  color: var(--bkw-ink);
+  margin-bottom: 0.2rem;
+
+  svg {
+    display: block;
+  }
+}
+
+.bkw-about-seal__motto {
+  font-family: var(--bkw-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--bkw-accent);
+  margin: 0 !important;
+}
+
+.bkw-about-seal__verse {
+  font-family: var(--bkw-font-display);
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--bkw-ink);
+  margin: 0 !important;
+}
+
+.bkw-about-seal__ref {
+  font-family: var(--bkw-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--bkw-ink-faint);
+  margin: 0 !important;
+}
+
+.bkw-about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--bkw-ink);
+  background: var(--bkw-paper-alt);
+
+  > div {
+    padding: 0.95rem 1.35rem;
+    border-right: 1px solid var(--bkw-rule);
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  dt {
+    font-family: var(--bkw-font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--bkw-accent);
+    margin-bottom: 0.25rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--bkw-ink);
+  }
+}
+
+.bkw-about-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--bkw-ink);
+  border-left: 1px solid var(--bkw-ink);
+  margin: 1.2rem 0 2.2rem;
+}
+
+.bkw-about-pillar {
+  padding: 1.45rem 1.5rem;
+  background: var(--bkw-paper-lift);
+  border-right: 1px solid var(--bkw-ink);
+  border-bottom: 1px solid var(--bkw-ink);
+
+  p {
+    margin: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--bkw-ink-muted);
+  }
+}
+
+.bkw-about-pillar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-family: var(--bkw-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.bkw-about-pillar__vol {
+  color: var(--bkw-accent);
+  font-weight: 700;
+}
+
+.bkw-about-pillar__link {
+  color: var(--bkw-ink-muted) !important;
+  text-decoration: none !important;
+  font-weight: 600;
+
+  &:hover {
+    color: var(--bkw-accent) !important;
+  }
+}
+
+.bkw-about-pillar__title {
+  font-family: var(--bkw-font-display) !important;
+  font-size: 1.32rem !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  color: var(--bkw-ink) !important;
+  margin: 0 0 0.55rem !important;
+  line-height: 1.2 !important;
+}
+
+.bkw-about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (max-width: 760px) {
+  .bkw-about-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bkw-about-hero__main {
+    padding: 1.45rem 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--bkw-rule);
+  }
+
+  .bkw-about-hero__seal {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .bkw-about-facts {
+    grid-template-columns: 1fr;
+    margin: 0;
+
+    > div {
+      border-right: none;
+      border-bottom: 1px solid var(--bkw-rule);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .bkw-about-pillars {
+    grid-template-columns: 1fr;
   }
 }

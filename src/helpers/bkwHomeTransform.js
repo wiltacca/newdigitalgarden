@@ -40,7 +40,6 @@ function buildKjvFinderFormHtml() {
   const ntOpts = KJV_NT_BOOKS.map((b) => `<option value="${b}">${b}</option>`).join("");
   return `<form class="bkw-kjv-finder" action="https://kjvweb.org/bible/" method="get" target="_blank" rel="noopener" data-bkw-kjv-finder>
   <div class="bkw-kjv-finder__title-row">
-    <span class="bkw-kjv-finder__badge">1611 KJV</span>
     <h3 class="bkw-kjv-finder__heading">King James <em>Holy Bible</em></h3>
   </div>
   <p class="bkw-kjv-finder__lede">Select any canonical book, chapter, and verse to open the Authorized King James Scripture passage:</p>
